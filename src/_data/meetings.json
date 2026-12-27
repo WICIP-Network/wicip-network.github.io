@@ -1,0 +1,65 @@
+{
+  "timeUTC": "15:00",
+  "years": [
+    {
+      "year": 2027,
+      "note": "Dates and topics for 2027 will be set with members through the January form. They will appear here once the form closes.",
+      "meetings": []
+    },
+    {
+      "year": 2026,
+      "meetings": [
+        {
+          "date": "2026-02-18",
+          "theme": "Building Your Online Academic Presence"
+        },
+        {
+          "date": "2026-04-15",
+          "theme": "Publishing Strategy",
+          "detail": "Top-tier and field-specific journals, and publishing across traditions"
+        },
+        {
+          "date": "2026-05-20",
+          "theme": "Navigating the Job Market",
+          "detail": "Academic and non-academic career paths"
+        },
+        {
+          "date": "2026-06-17",
+          "theme": "Co-authoring & Collaboration",
+          "detail": "Building interdisciplinary collaborations and co-authoring strategies"
+        },
+        {
+          "date": "2026-07-22",
+          "theme": "From Dissertation to Publication",
+          "detail": "How to turn your dissertation into journal articles and a book"
+        },
+        {
+          "date": "2026-08-19",
+          "theme": "International Academic Life",
+          "detail": "Cultural differences, visas, and immigration for international academics"
+        },
+        {
+          "date": "2026-09-23",
+          "theme": "Creating a Research Agenda",
+          "detail": "Building and maintaining a coherent research program"
+        },
+        {
+          "date": "2026-10-21",
+          "theme": "Finding & Working with Mentors",
+          "detail": "Navigating mentorship at different career stages"
+        },
+        {
+          "date": "2026-11-18",
+          "theme": "Revise & Resubmit",
+          "detail": "Strategies for handling R&Rs effectively"
+        },
+        {
+          "date": "2026-12-16",
+          "theme": "Finding International Funding",
+          "detail": "Grants and funding opportunities across countries",
+          "note": "Pre-recorded, no live meeting"
+        }
+      ]
+    }
+  ]
+}

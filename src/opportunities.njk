@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Opportunities
+heading: Jobs, Funding & Calls
+description: Open jobs, PhD funding, grants, and calls for papers in comparative and international politics, gathered by the WICIP Network.
+permalink: /opportunities/
+ogImage: /assets/img/og/wicip-opportunities.jpg
+---
+{%- set kinds = ["Job", "PhD funding", "Grant", "Call for papers"] -%}
+<div class="section"><div class="container">
+<div class="prose" style="margin-bottom:1.5rem">
+<p class="lede">Open positions, PhD funding, grants, and calls for papers that may interest members, with the nearest deadlines first.</p>
+<p>The list is gathered from job boards, funder announcements, and mailing lists, then checked by hand. Expired items drop off automatically, and calls that recur every year stay listed until they close. Last updated {{ opportunities.updated | longDate }}. For more detail and a longer list of jobs, see the full <a href="{{ site.jobBoard }}">job and funding spreadsheet</a>. Seen something that belongs here? <a href="mailto:{{ site.email }}?subject=WICIP%20opportunity">Send it in</a>.</p>
+</div>
+<div class="lib-tools">
+<input class="lib-search" type="search" placeholder="Search by title, institution, country, or field" aria-label="Search opportunities">
+<div class="news-filters" role="group" aria-label="Filter by type"><button type="button" class="news-filter" data-tag="all" aria-pressed="true">All ({{ opportunities.items | length }})</button>{% for k in kinds %}<button type="button" class="news-filter" data-tag="{{ k }}" aria-pressed="false">{{ k }} ({{ opportunities.items | where("kind", k) | length }})</button>{% endfor %}</div>
+</div>
+<div class="link-cards">
+{% for o in opportunities.items %}<div class="link-card lib-card" data-tags="{{ o.kind }}" data-text="{{ o.title }} {{ o.org }} {{ o.unit }} {{ o.region }} {{ o.field }} {{ o.type }} {{ o.kind }}">
+<p class="post-tag"><span class="tag-chip kind-chip">{{ o.kind }}</span>{% if o.type and o.type != "Other" and o.kind != "PhD funding" %} {{ o.type }}{% endif %}</p>
+<h3>{% if o.link %}<a href="{{ o.link }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h3>
+<p class="opp-meta">{% if o.org %}<span>{{ o.org }}{% if o.unit %}, {{ o.unit }}{% endif %}</span>{% endif %}{% if o.region %}<span>{{ o.region }}</span>{% endif %}{% if o.amount %}<span>{{ o.amount }}</span>{% endif %}</p>
+{% if o.field and o.kind == "Grant" %}<p>{{ o.field }}</p>{% endif %}
+<p class="opp-deadline" style="margin-top:auto;margin-bottom:0">{% if o.deadlineText %}Deadline: {{ o.deadlineText }}{% else %}Deadline not listed{% endif %}</p>
+</div>
+{% endfor %}</div>
+<p class="lib-empty" hidden>Nothing matches that search.</p>
+</div></div>
+<script src="/assets/js/library.js?v={{ buildId }}" defer></script>

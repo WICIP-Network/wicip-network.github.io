@@ -1,0 +1,44 @@
+---
+layout: base.njk
+description: The Women in Comparative & International Politics (WICIP) Network is a community for mentorship and collaboration among women working on comparative and international politics.
+---
+{%- set upcoming = [] -%}
+{%- for y in meetings.years %}{% for m in y.meetings %}{% if m.date >= today %}{% set upcoming = (upcoming.push(m), upcoming) %}{% endif %}{% endfor %}{% endfor -%}
+{%- set next = (upcoming | sort(false, false, "date"))[0] -%}
+{%- set latest = (wicipSessions | sort(true, false, "sort"))[0] -%}
+<div class="section hero"><div class="container narrow prose">
+<img class="banner" src="/assets/img/wicip-logo.png" alt="WICIP Network, Women in Comparative & International Politics" width="1600" height="400">
+
+<p class="lede">The Women in Comparative & International Politics (WICIP) Network is a community of women working on comparative and international politics, at every career stage and in both academic and non-academic roles.</p>
+
+<p>The network gives members a shared place to find mentorship and collaborators, since those opportunities are spread unevenly across institutions. Members meet online once a month. Each session opens with a short talk or panel on a professional development theme, followed by questions and breakout rooms where members introduce their work and look for people to work with.</p>
+
+<p class="btn-row"><a class="btn" href="{{ site.googleGroup }}">Join the network</a> <a class="btn btn-outline" href="/sessions/">Watch past sessions</a> <a class="btn btn-outline" href="/opportunities/">Find jobs and funding</a></p>
+
+<div class="stat-row">
+<div class="stat"><strong>{{ members.members | length }}</strong><span>members</span></div>
+<div class="stat"><strong>{{ wicipSessions | length }}</strong><span>recorded sessions</span></div>
+<div class="stat"><strong>{{ opportunities.items | length }}</strong><span>open jobs, grants and calls</span></div>
+</div>
+</div></div>
+
+<div class="section"><div class="container narrow prose">
+<h2>Next Meeting</h2>
+{% if next %}<div class="next-meeting">
+<p><strong>{{ next.theme }}</strong>{% if next.detail %}<br>{{ next.detail }}{% endif %}</p>
+<p>{{ next.date | longDate }}, <time class="localtime" datetime="{{ next.date }}T{{ meetings.timeUTC }}:00Z">{{ meetings.timeUTC }} UTC</time>, on Zoom. The link goes out to the mailing list.</p>
+</div>{% else %}<div class="next-meeting">
+<p>{{ meetings.years[0].note }}</p>
+</div>{% endif %}
+<p><a href="/schedule/">See the full schedule</a></p>
+
+<h2>Latest Session</h2>
+<div class="link-cards">
+<a class="link-card" href="/sessions/{{ latest.slug }}/"><p class="post-tag">{{ latest.date }}</p><h3>{{ latest.theme }}</h3><p>{{ latest.summary }}</p><span class="more">Watch, read, and download</span></a>
+</div>
+
+<h2 style="margin-top:2.5rem">Search the Advice</h2>
+<p>Looking for something specific? Search every takeaway from past sessions.</p>
+{% include "wicip-search.njk" %}
+</div></div>
+<script src="/assets/js/library.js?v={{ buildId }}" defer></script>

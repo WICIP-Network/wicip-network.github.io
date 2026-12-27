@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: Groups
+heading: Groups
+description: Topic and activity groups within the WICIP Network.
+permalink: /groups/
+ogImage: /assets/img/og/wicip-groups.jpg
+---
+{%- set areas = members.members | uniqueValues("areas") -%}
+{%- set activity = [
+  { name: "Grants", text: "Members working on funding applications who want to share calls, swap drafts, or find partners for a bid." },
+  { name: "Job market", text: "Members on the academic or non-academic job market, for sharing postings, materials, and interview practice." },
+  { name: "Collaboration", text: "Members looking for co-authors, research assistants, or partners on a project. The co-authorship sheet is the place to start." },
+  { name: "Conference meetups", text: "Who is going where, so members can meet in person at APSA, ISA, ECPR, EPSA, and other conferences." }
+] -%}
+<div class="section"><div class="container prose">
+<p class="lede">Smaller groups inside the network, so members with shared interests can find each other between monthly meetings.</p>
+<p>Topic groups follow the breakout rooms members chose when they joined. Activity groups are new for 2027, and you can sign up for them on the January form. Groups meet in breakout rooms and talk on the mailing list{% if site.whatsapp %} and the <a href="{{ site.whatsapp }}">WICIP WhatsApp group</a>{% endif %}.</p>
+
+<h2>Activity Groups</h2>
+<div class="link-cards" style="margin-bottom:2.5rem">
+{% for g in activity %}{% set ms = members.members | where("groups", g.name) %}<div class="link-card group-card">
+<h3>{{ g.name }}</h3>
+<p>{{ g.text }}{% if g.name == "Collaboration" %} <a href="{{ site.collabSheet }}">Open the co-authorship sheet</a>.{% endif %}</p>
+<p class="count" style="margin:auto 0 0">{% if ms | length %}{{ ms | length }} members{% else %}Sign-ups open in January{% endif %}</p>
+</div>
+{% endfor %}</div>
+
+<h2>Topic Groups</h2>
+{% for a in areas %}{% set ms = members.members | where("areas", a) %}
+<details class="transcript">
+<summary>{{ a }} <span class="count">· {{ ms | length }} members</span></summary>
+<ul class="group-members">
+{% for m in ms %}<li>{{ m.name }}{% if m.institution %}, <span class="member-inst">{{ m.institution }}</span>{% endif %}</li>
+{% endfor %}</ul>
+</details>
+{% endfor %}
+</div></div>

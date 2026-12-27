@@ -1,0 +1,31 @@
+{
+  "name": "WICIP Network",
+  "fullName": "Women in Comparative & International Politics",
+  "url": "https://wicipnetwork.org",
+  "description": "The Women in Comparative & International Politics (WICIP) Network is a community for mentorship and collaboration among women working on comparative and international politics.",
+  "email": "elisa.damico@ucd.ie",
+  "googleGroup": "https://groups.google.com/g/wicip",
+  "whatsapp": "",
+  "jobBoard": "https://docs.google.com/spreadsheets/d/1FBsPtqcumqp6fOnL4X0rHeU__l8pBnPT/edit?gid=240583184#gid=240583184",
+  "collabSheet": "https://docs.google.com/spreadsheets/d/1iQPYInpD9BKblVaKRy-Of8zzODQdsUx7/edit?usp=sharing",
+  "organizer": { "name": "Elisa D’Amico", "url": "https://www.elisadamico.net" },
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Schedule", "url": "/schedule/" },
+    {
+      "label": "Sessions",
+      "children": [
+        { "label": "Session Library", "url": "/sessions/" },
+        { "label": "Advice Index", "url": "/advice/" }
+      ]
+    },
+    { "label": "Opportunities", "url": "/opportunities/" },
+    {
+      "label": "Community",
+      "children": [
+        { "label": "Members", "url": "/members/" },
+        { "label": "Groups", "url": "/groups/" }
+      ]
+    }
+  ]
+}

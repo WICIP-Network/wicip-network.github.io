@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Schedule
+heading: Meeting Schedule
+description: Dates and themes of the WICIP Network's monthly online meetings.
+permalink: /schedule/
+ogImage: /assets/img/og/wicip-schedule.jpg
+---
+<div class="section"><div class="container narrow prose">
+<p class="lede">The network meets on Zoom once a month. Every meeting starts at {{ meetings.timeUTC }} UTC, and each date below also shows the time where you are.</p>
+<p>The Zoom link is sent to the mailing list before each meeting. <a href="{{ site.googleGroup }}">Join the Google Group</a> to receive it.</p>
+
+{% for y in meetings.years %}
+<h2>{{ y.year }}</h2>
+{% if y.note %}<p>{{ y.note }}</p>{% endif %}
+{% if y.meetings | length %}<ul class="schedule">
+{% for m in y.meetings %}{% set slug = "" %}{% for x in wicipSessions %}{% if x.theme == m.theme %}{% set slug = x.slug %}{% endif %}{% endfor %}<li{% if m.date < today %} class="done"{% endif %}><span class="when">{{ m.date | longDate }}{% if m.date >= today %}<br><time class="localtime" datetime="{{ m.date }}T{{ meetings.timeUTC }}:00Z">{{ meetings.timeUTC }} UTC</time>{% endif %}</span><span><strong>{% if slug %}<a href="/sessions/{{ slug }}/">{{ m.theme }}</a>{% else %}{{ m.theme }}{% endif %}</strong>{% if m.detail %}<br>{{ m.detail }}{% endif %}{% if m.note %}<br><em>{{ m.note }}</em>{% endif %}</span></li>
+{% endfor %}</ul>{% endif %}
+{% endfor %}
+</div></div>

@@ -1,0 +1,12 @@
+{# Site-wide footer. Links come from src/_data/site.json. #}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-primary">
+      <a class="btn" href="{{ site.googleGroup }}">Join the network</a>
+      <a class="btn btn-outline" href="mailto:{{ site.email }}?subject=WICIP%20Network">Email the organizer</a>
+    </div>
+    <p class="footer-meta">
+      &copy; {% year %} {{ site.name }}<span class="sep" aria-hidden="true">·</span>{{ site.fullName }}<span class="sep" aria-hidden="true">·</span>Organized by <a href="{{ site.organizer.url }}">{{ site.organizer.name }}</a>
+    </p>
+  </div>
+</footer>

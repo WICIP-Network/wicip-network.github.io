@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Members
+heading: Members
+description: Members of the WICIP Network and the research they work on.
+permalink: /members/
+ogImage: /assets/img/og/wicip-members.jpg
+---
+{%- set areas = members.members | uniqueValues("areas") -%}
+<div class="section"><div class="container">
+<div class="prose" style="margin-bottom:1.5rem">
+<p class="lede">Members of the network, from PhD students to faculty and practitioners, across {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
+<p>Use the filters to find people working in your area, then say hello on the mailing list or at the next meeting. To change your entry or be added, <a href="mailto:{{ site.email }}?subject=WICIP%20member%20listing">email the organizer</a>.</p>
+</div>
+<div class="lib-tools">
+<input class="lib-search" type="search" placeholder="Search names, institutions, and research interests" aria-label="Search members">
+<div class="news-filters" role="group" aria-label="Filter by interest area"><button type="button" class="news-filter" data-tag="all" aria-pressed="true">All</button>{% for a in areas %}<button type="button" class="news-filter" data-tag="{{ a }}" aria-pressed="false">{{ a }}</button>{% endfor %}</div>
+</div>
+<div class="link-cards">
+{% for m in members.members %}<div class="link-card lib-card member-card" data-tags="{{ m.areas | join('|') }}" data-text="{{ m.name }} {{ m.institution }} {{ m.interests }} {{ m.areas | join(' ') }}">
+<h3>{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+{% if m.institution %}<p class="member-inst">{{ m.institution }}</p>{% endif %}
+{% if m.interests %}<p>{{ m.interests }}</p>{% endif %}
+{% if m.areas | length %}<ul class="chip-list">{% for a in m.areas %}<li><span class="tag-chip">{{ a }}</span></li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}</div>
+<p class="lib-empty" hidden>No members match that search.</p>
+</div></div>
+<script src="/assets/js/library.js?v={{ buildId }}" defer></script>
