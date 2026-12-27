@@ -617,3 +617,5 @@ a.link-card:hover { border-color: var(--peach); }
 .conf-card.done { opacity: 0.6; }
 .conf-meetup { margin: 0.75rem 0 0; color: var(--amber); font-family: var(--font-head); }
 .conf-meetup strong { color: #fff; }
+
+.opp-help { border-left: 3px solid var(--amber); background: var(--surface); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; }
