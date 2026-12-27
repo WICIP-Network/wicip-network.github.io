@@ -601,12 +601,13 @@ a.link-card:hover { border-color: var(--peach); }
 .opp-table td { padding: 0.6rem 0.8rem; border-top: 1px solid var(--rule); vertical-align: top; }
 .opp-table td small { color: var(--text-muted); }
 .opp-table td:last-child { color: var(--amber); }
-.opp-table th:nth-child(1) { width: 13%; }
-.opp-table th:nth-child(2) { width: 31%; }
-.opp-table th:nth-child(3) { width: 22%; }
-.opp-table th:nth-child(4) { width: 10%; }
-.opp-table th:nth-child(5) { width: 10%; }
-.opp-table th:nth-child(6) { width: 14%; }
+.opp-table th:nth-child(1) { width: 12%; }
+.opp-table th:nth-child(2) { width: 27%; }
+.opp-table th:nth-child(3) { width: 19%; }
+.opp-table th:nth-child(4) { width: 9%; }
+.opp-table th:nth-child(5) { width: 9%; }
+.opp-table th:nth-child(6) { width: 12%; }
+.opp-table th:nth-child(7) { width: 12%; }
 .opp-table td { overflow-wrap: anywhere; }
 .opp-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .opp-cards[hidden], .opp-table-wrap[hidden], tr.lib-card[hidden] { display: none !important; }
@@ -619,3 +620,5 @@ a.link-card:hover { border-color: var(--peach); }
 .conf-meetup strong { color: #fff; }
 
 .opp-help { border-left: 3px solid var(--amber); background: var(--surface); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; }
+
+.opp-posted { margin: 0.2rem 0 0 !important; font-size: 0.8rem; color: var(--text-muted); }

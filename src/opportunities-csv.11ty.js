@@ -2,7 +2,7 @@
 const COLUMNS = [
   ["Kind", "kind"], ["Type", "type"], ["Title", "title"], ["Organization", "org"], ["Department", "unit"],
   ["Region", "region"], ["Field", "field"], ["Amount", "amount"], ["Deadline", "deadlineText"],
-  ["Deadline (ISO)", "deadline"], ["Link", "link"], ["Date posted", "posted"],
+  ["Deadline (ISO)", "deadline"], ["Link", "link"], ["Date posted", "posted"], ["Date added", "added"],
 ];
 const cell = (v) => {
   const s = String(v ?? "");

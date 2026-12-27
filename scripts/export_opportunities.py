@@ -212,6 +212,7 @@ for sheet, kind in (("Grants", "Grant"), ("Conferences & CFPs", "Call for papers
             "amount": clean(r.get("Amount")) if kind == "Grant" else "",
             "eligibility": clean(r.get("Eligibility")),
             "deadline": iso, "deadlineText": text,
+            "posted": sent.isoformat() if sent else "",
             "link": link,
         })
 
@@ -226,6 +227,15 @@ for x in rows:
             continue
     best[k] = (score, x)
 rows = [x for _, x in best.values()]
+
+# When each item first appeared on the site, shown as "Added" where there is
+# no posted date. The record is kept in the repo so it survives each export.
+SEEN = OUT.parent.parent.parent / "scripts/first_seen.json"
+seen = json.loads(SEEN.read_text()) if SEEN.exists() else {}
+for x in rows:
+    k = x["link"] or f'{x["kind"]}|{x["title"].lower()}'
+    x["added"] = seen.setdefault(k, TODAY.isoformat())
+SEEN.write_text(json.dumps(dict(sorted(seen.items())), indent=0) + "\n")
 
 # Dated deadlines first, soonest at the top; rolling and undated calls after.
 rows.sort(key=lambda x: (x["deadline"] == "", x["deadline"], x["title"].lower()))

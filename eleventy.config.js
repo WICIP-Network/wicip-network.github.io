@@ -66,7 +66,7 @@ export default function (eleventyConfig) {
     const columns = [
       ["Type", "type", 18], ["Title", "title", 60], ["Organization", "org", 32], ["Department", "unit", 28],
       ["Region", "region", 16], ["Field", "field", 24], ["Amount", "amount", 18],
-      ["Deadline", "deadlineText", 20], ["Link", "link", 50], ["Date posted", "posted", 14],
+      ["Deadline", "deadlineText", 20], ["Link", "link", 50], ["Date posted", "posted", 14], ["Date added", "added", 14],
     ];
     for (const [sheet, kind] of [["Jobs", "Job"], ["PhD funding", "PhD funding"], ["Grants", "Grant"], ["Calls for papers", "Call for papers"]]) {
       const ws = book.addWorksheet(sheet, { views: [{ state: "frozen", ySplit: 1 }] });

@@ -28,11 +28,12 @@ ogImage: /assets/img/og/wicip-opportunities.jpg
 <p class="opp-meta">{% if o.org %}<span>{{ o.org }}{% if o.unit %}, {{ o.unit }}{% endif %}</span>{% endif %}{% if o.region %}<span>{{ o.region }}</span>{% endif %}{% if o.amount %}<span>{{ o.amount }}</span>{% endif %}</p>
 {% if o.field and o.kind == "Grant" %}<p>{{ o.field }}</p>{% endif %}
 <p class="opp-deadline" style="margin-top:auto;margin-bottom:0">{% if o.deadlineText %}Deadline: {{ o.deadlineText }}{% else %}Deadline not listed{% endif %}</p>
+<p class="opp-posted">{% if o.posted %}Posted {{ o.posted | longDate }}{% elif o.added %}Added {{ o.added | longDate }}{% endif %}</p>
 </div>
 {% endfor %}</div>
 <div class="opp-table-wrap" hidden>
 <table class="opp-table">
-<thead><tr><th><button type="button" data-col="0">Type</button></th><th><button type="button" data-col="1">Title</button></th><th><button type="button" data-col="2">Organization</button></th><th><button type="button" data-col="3">Region</button></th><th><button type="button" data-col="4">Amount</button></th><th><button type="button" data-col="5" aria-sort="ascending">Deadline</button></th></tr></thead>
+<thead><tr><th><button type="button" data-col="0">Type</button></th><th><button type="button" data-col="1">Title</button></th><th><button type="button" data-col="2">Organization</button></th><th><button type="button" data-col="3">Region</button></th><th><button type="button" data-col="4">Amount</button></th><th><button type="button" data-col="5" aria-sort="ascending">Deadline</button></th><th><button type="button" data-col="6">Posted</button></th></tr></thead>
 <tbody>
 {% for o in openOpportunities %}<tr class="lib-card" data-tags="{{ o.kind }}" data-text="{{ o.title }} {{ o.org }} {{ o.unit }} {{ o.region }} {{ o.field }} {{ o.type }} {{ o.kind }}" data-link="{{ o.link }}">
 <td>{{ o.kind }}{% if o.type and o.type != "Other" and o.kind != "PhD funding" %}<br><small>{{ o.type }}</small>{% endif %}</td>
@@ -41,6 +42,7 @@ ogImage: /assets/img/og/wicip-opportunities.jpg
 <td>{{ o.region }}</td>
 <td>{{ o.amount }}</td>
 <td data-sort="{{ o.deadline or '9999' }}">{{ o.deadlineText or "Not listed" }}</td>
+<td data-sort="{{ o.posted or o.added or '0000' }}">{% if o.posted %}{{ o.posted | longDate }}{% elif o.added %}{{ o.added | longDate }}<br><small>added</small>{% endif %}</td>
 </tr>
 {% endfor %}</tbody>
 </table>
