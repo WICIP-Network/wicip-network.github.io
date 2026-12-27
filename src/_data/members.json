@@ -2,6 +2,21 @@
   "updated": "2026-12-27",
   "members": [
     {
+      "name": "Jaina M Haran (she/her)",
+      "institution": "Centre for Research in Schemes and Policies",
+      "stage": "",
+      "interests": "",
+      "areas": [
+        "Gender Politics & Human Rights",
+        "Development",
+        "Climate & Migration",
+        "Identity Politics & Social Movements"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Omotayo Abe",
       "institution": "",
       "stage": "",
@@ -60,6 +75,37 @@
       "link": ""
     },
     {
+      "name": "Rebecca Chloe Brown",
+      "institution": "",
+      "stage": "PhD student",
+      "interests": "",
+      "areas": [
+        "Climate & Migration",
+        "Comparative Politics & Democratic Institutions",
+        "Gender Politics & Human Rights",
+        "Identity Politics & Social Movements",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Kristy Bryant",
+      "institution": "Oxford School of Global and Area Studies, University of Oxford",
+      "stage": "Policy or non-academic research",
+      "interests": "China; Taiwan; East Asia; Asia-Pacific; migration; diaspora politics; transnationalism; nationalism; identity politics; minority activism; COVID-19; technology",
+      "areas": [
+        "Climate & Migration",
+        "Comparative Politics & Democratic Institutions",
+        "Identity Politics & Social Movements",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Margherita Cusmano",
       "institution": "Max Planck Institute for Political and Social Science",
       "stage": "",
@@ -86,6 +132,37 @@
       "groups": [],
       "link": "https://www.elisadamico.net/",
       "contact": "elisa.damico@ucd.ie"
+    },
+    {
+      "name": "Margaux Duhem",
+      "institution": "Sophia University",
+      "stage": "PhD student",
+      "interests": "Official development assistance, social network analysis, stakeholder analysis",
+      "areas": [
+        "Climate & Migration",
+        "Development",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Günseli Durmaz",
+      "institution": "Niğde Ömer Halisdemir University",
+      "stage": "PhD student",
+      "interests": "",
+      "areas": [
+        "Climate & Migration",
+        "Comparative Politics & Democratic Institutions",
+        "Gender Politics & Human Rights",
+        "Identity Politics & Social Movements",
+        "International Relations & Security",
+        "Political Economy & Methods"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
     },
     {
       "name": "Naela Elmore",
@@ -140,15 +217,13 @@
       "link": ""
     },
     {
-      "name": "Jaina M Haran (she/her)",
-      "institution": "Centre for Research in Schemes and Policies",
-      "stage": "",
-      "interests": "",
+      "name": "Bushra Haider",
+      "institution": "Fatima Jinnah Women University",
+      "stage": "Master's student",
+      "interests": "AI in geopolitics",
       "areas": [
-        "Gender Politics & Human Rights",
-        "Development",
-        "Climate & Migration",
-        "Identity Politics & Social Movements"
+        "Comparative Politics & Democratic Institutions",
+        "International Relations & Security"
       ],
       "collab": "",
       "groups": [],
@@ -199,6 +274,26 @@
         "International Relations & Security",
         "Comparative Politics & Democratic Institutions"
       ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Kalpita",
+      "institution": "",
+      "stage": "PhD student",
+      "interests": "",
+      "areas": [],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Sumeyye Kocaman",
+      "institution": "University of Oxford",
+      "stage": "",
+      "interests": "",
+      "areas": [],
       "collab": "",
       "groups": [],
       "link": ""
@@ -268,6 +363,16 @@
       "link": ""
     },
     {
+      "name": "Yael Lopez",
+      "institution": "Grandir en Liberté, French NGO",
+      "stage": "",
+      "interests": "",
+      "areas": [],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Yael López-Torres",
       "institution": "Grandir en Liberté",
       "stage": "Policy or non-academic research",
@@ -290,6 +395,47 @@
         "Gender Politics & Human Rights",
         "Comparative Politics & Democratic Institutions",
         "Political Economy & Methods"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Maria Martins",
+      "institution": "KU Leuven",
+      "stage": "PhD student",
+      "interests": "diplomacy studies; political ethnography; practice theory",
+      "areas": [
+        "Climate & Migration",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Juliana Mendonca",
+      "institution": "Organization of American States",
+      "stage": "PhD student",
+      "interests": "Americas",
+      "areas": [
+        "Climate & Migration",
+        "Gender Politics & Human Rights",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Brianna Mitchell",
+      "institution": "Boston University",
+      "stage": "Undergraduate or recent graduate",
+      "interests": "",
+      "areas": [
+        "Climate & Migration",
+        "Comparative Politics & Democratic Institutions",
+        "Identity Politics & Social Movements"
       ],
       "collab": "",
       "groups": [],
@@ -324,6 +470,24 @@
       "link": ""
     },
     {
+      "name": "Annika Noltd",
+      "institution": "",
+      "stage": "Master's student",
+      "interests": "critical whiteness; racism; femonationalism; white feminism; intersectionality; Europe",
+      "areas": [
+        "Climate & Migration",
+        "Comparative Politics & Democratic Institutions",
+        "Development",
+        "Gender Politics & Human Rights",
+        "Identity Politics & Social Movements",
+        "International Relations & Security",
+        "Political Economy & Methods"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Sienna Nordquist",
       "institution": "Bocconi University",
       "stage": "PhD student",
@@ -331,6 +495,20 @@
       "areas": [
         "Political Economy & Methods",
         "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Katelyn Nutley",
+      "institution": "University of St Andrews",
+      "stage": "PhD student",
+      "interests": "Text-as-data methods, polmeth",
+      "areas": [
+        "Comparative Politics & Democratic Institutions",
+        "International Relations & Security",
+        "Political Economy & Methods"
       ],
       "collab": "",
       "groups": [],
@@ -354,6 +532,20 @@
       "stage": "PhD student",
       "interests": "Peace and conflict; definitions of terrorism; alliance choices and post-conflict democratization",
       "areas": [],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Julia Palma",
+      "institution": "CeADAR, UCD",
+      "stage": "Policy or non-academic research",
+      "interests": "AI Policy, Digital Policy, Data Policy, Research and Innovation Policy",
+      "areas": [
+        "Comparative Politics & Democratic Institutions",
+        "International Relations & Security",
+        "Political Economy & Methods"
+      ],
       "collab": "",
       "groups": [],
       "link": ""
@@ -434,6 +626,20 @@
       "link": ""
     },
     {
+      "name": "Danielle Pullan",
+      "institution": "Georgia College & State University",
+      "stage": "Faculty",
+      "interests": "Reproductive politics, text-as-data methods, qualitative methods",
+      "areas": [
+        "Comparative Politics & Democratic Institutions",
+        "Gender Politics & Human Rights",
+        "Identity Politics & Social Movements"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Tharindi Rangoda",
       "institution": "University of Malaya",
       "stage": "Master's student",
@@ -482,6 +688,18 @@
       "interests": "text-as-data methods, judicial politics",
       "areas": [
         "Gender Politics & Human Rights"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Kelly Santos",
+      "institution": "Federal University of Paraíba",
+      "stage": "Master's student",
+      "interests": "Policy diffusion",
+      "areas": [
+        "International Relations & Security"
       ],
       "collab": "",
       "groups": [],
@@ -584,11 +802,38 @@
       "link": ""
     },
     {
+      "name": "Emily Tallo",
+      "institution": "Stanford CISAC",
+      "stage": "Postdoc",
+      "interests": "The domestic politics of foreign policy, focusing on how leaders, bureaucracies, and political parties shape international politics. Regional emphasis on South Asia. Mostly use qualitative and text-as-data methods.",
+      "areas": [
+        "Comparative Politics & Democratic Institutions",
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
       "name": "Barbora Valockova",
       "institution": "National University of Singapore",
       "stage": "Postdoc",
       "interests": "Indo-Pacific",
       "areas": [
+        "International Relations & Security"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": ""
+    },
+    {
+      "name": "Mnenosyne Hilary Vinarao",
+      "institution": "University of the Philippines",
+      "stage": "PhD student",
+      "interests": "Women’s Human Rights in Southeast Asia",
+      "areas": [
+        "Comparative Politics & Democratic Institutions",
+        "Gender Politics & Human Rights",
         "International Relations & Security"
       ],
       "collab": "",
