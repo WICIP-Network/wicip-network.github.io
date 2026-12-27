@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: WICIP at Conferences
+heading: WICIP at Conferences
+description: WICIP Network meetups at APSA, MPSA, ISA, ECPR, EPSA, and other political science conferences.
+permalink: /conferences/
+---
+<div class="section"><div class="container narrow prose">
+<p class="lede">When members are at the same conference, WICIP holds an in-person meetup so people who know each other from Zoom can finally meet.</p>
+<p>Each conference also has its own chat in the WICIP WhatsApp community, for arranging meetups, finding someone to share a room with, and seeing who else is presenting.{% if site.whatsapp %} <a href="{{ site.whatsapp }}">Join the WhatsApp community</a>.{% else %} The community opens in January, and the link will go out on the mailing list.{% endif %} Going to a conference that isn’t listed? <a href="mailto:{{ site.email }}?subject=WICIP%20conference%20meetup">Let the organizer know</a>.</p>
+
+{% for y in conferences.years %}
+<h2>{{ y.year }}</h2>
+<div class="conf-list">
+{% for c in y.conferences %}<div class="link-card conf-card{% if c.end < today %} done{% endif %}">
+<p class="post-tag">{{ c.start | longDate | replace(", " + y.year, "") }} to {{ c.end | longDate }}</p>
+<h3>{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3>
+<p class="opp-meta"><span>{{ c.fullName }}</span><span>{{ c.city }}{% if c.venue %}, {{ c.venue }}{% endif %}</span></p>
+{% if c.extra %}<p>{{ c.extra }}</p>{% endif %}
+<p class="conf-meetup"><strong>WICIP meetup:</strong> {% if c.meetup.date %}{{ c.meetup.date | longDate }}{% if c.meetup.time %}, {{ c.meetup.time }} local time{% endif %}{% if c.meetup.place %}, {{ c.meetup.place }}{% endif %}{% else %}time and place to be announced{% endif %}{% if c.chat %} · <a href="{{ c.chat }}">Conference chat</a>{% endif %}</p>
+</div>
+{% endfor %}</div>
+{% endfor %}
+</div></div>

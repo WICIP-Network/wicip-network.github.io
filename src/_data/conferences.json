@@ -1,0 +1,34 @@
+{
+  "note": "Meetup times are in the conference city's local time. Fill in meetup.date (ISO), meetup.time (24-hour, local), meetup.place and chat (WhatsApp link) once set; leave them blank until then.",
+  "years": [
+    {
+      "year": 2027,
+      "conferences": [
+        {
+          "name": "ISA 2027",
+          "fullName": "International Studies Association Annual Convention",
+          "start": "2027-03-21",
+          "end": "2027-03-24",
+          "city": "Atlanta, GA",
+          "venue": "Hilton Atlanta and Atlanta Marriott Marquis",
+          "extra": "Virtual sessions run March 2 to 5.",
+          "url": "https://www.isanet.org/Conferences/ISA2027",
+          "meetup": { "date": "", "time": "", "place": "" },
+          "chat": ""
+        },
+        {
+          "name": "MPSA 2027",
+          "fullName": "Midwest Political Science Association Annual Conference",
+          "start": "2027-04-01",
+          "end": "2027-04-04",
+          "city": "Chicago, IL",
+          "venue": "Palmer House Hilton",
+          "extra": "",
+          "url": "https://www.mpsanet.org/conference/",
+          "meetup": { "date": "", "time": "", "place": "" },
+          "chat": ""
+        }
+      ]
+    }
+  ]
+}

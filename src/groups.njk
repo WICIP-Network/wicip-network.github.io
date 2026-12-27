@@ -21,7 +21,7 @@ ogImage: /assets/img/og/wicip-groups.jpg
 <div class="link-cards" style="margin-bottom:2.5rem">
 {% for g in activity %}{% set ms = members.members | where("groups", g.name) %}<div class="link-card group-card">
 <h3>{{ g.name }}</h3>
-<p>{{ g.text }}{% if g.name == "Collaboration" %} <a href="{{ site.collabSheet }}">Open the co-authorship sheet</a>.{% endif %}</p>
+<p>{{ g.text }}{% if g.name == "Collaboration" %} <a href="{{ site.collabSheet }}">Open the co-authorship sheet</a>.{% endif %}{% if g.name == "Conference meetups" %} <a href="/conferences/">See upcoming meetups</a>.{% endif %}</p>
 <p class="count" style="margin:auto 0 0">{% if ms | length %}{{ ms | length }} members{% else %}Sign-ups open in January{% endif %}</p>
 </div>
 {% endfor %}</div>

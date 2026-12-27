@@ -8,23 +8,51 @@
   "whatsapp": "",
   "jobBoard": "https://docs.google.com/spreadsheets/d/1FBsPtqcumqp6fOnL4X0rHeU__l8pBnPT/edit?gid=240583184#gid=240583184",
   "collabSheet": "https://docs.google.com/spreadsheets/d/1iQPYInpD9BKblVaKRy-Of8zzODQdsUx7/edit?usp=sharing",
-  "organizer": { "name": "Elisa D’Amico", "url": "https://www.elisadamico.net" },
+  "organizer": {
+    "name": "Elisa D’Amico",
+    "url": "https://www.elisadamico.net"
+  },
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "Schedule", "url": "/schedule/" },
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Schedule",
+      "url": "/schedule/"
+    },
     {
       "label": "Sessions",
       "children": [
-        { "label": "Session Library", "url": "/sessions/" },
-        { "label": "Advice Index", "url": "/advice/" }
+        {
+          "label": "Session Library",
+          "url": "/sessions/"
+        },
+        {
+          "label": "Advice Index",
+          "url": "/advice/"
+        }
       ]
     },
-    { "label": "Opportunities", "url": "/opportunities/" },
+    {
+      "label": "Opportunities",
+      "url": "/opportunities/"
+    },
     {
       "label": "Community",
       "children": [
-        { "label": "Members", "url": "/members/" },
-        { "label": "Groups", "url": "/groups/" }
+        {
+          "label": "Members",
+          "url": "/members/"
+        },
+        {
+          "label": "Groups",
+          "url": "/groups/"
+        },
+        {
+          "label": "At Conferences",
+          "url": "/conferences/"
+        }
       ]
     }
   ]

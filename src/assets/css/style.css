@@ -592,3 +592,10 @@ a.link-card:hover { border-color: var(--peach); }
 .opp-table td { overflow-wrap: anywhere; }
 .opp-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .opp-cards[hidden], .opp-table-wrap[hidden], tr.lib-card[hidden] { display: none !important; }
+
+/* WICIP at Conferences */
+.conf-list { display: grid; gap: 1.25rem; margin-bottom: 2.5rem; }
+.conf-card h3 { margin-top: 0.2rem; }
+.conf-card.done { opacity: 0.6; }
+.conf-meetup { margin: 0.75rem 0 0; color: var(--amber); font-family: var(--font-head); }
+.conf-meetup strong { color: #fff; }
