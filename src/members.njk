@@ -10,7 +10,7 @@ ogImage: /assets/img/og/wicip-members.jpg
 {%- set present = members.members | uniqueValues("stage") -%}
 {%- set stages = [] -%}{% for st in ["Undergraduate or recent graduate", "Master's student", "PhD student", "Postdoc", "Faculty", "Policy or non-academic research", "Other"] %}{% if st in present %}{% set stages = (stages.push(st), stages) %}{% endif %}{% endfor %}
 {%- set stageList = "PhD student / Master's student / Undergraduate or recent graduate / Postdoc / Faculty / Policy or non-academic research / Other" -%}
-{%- set newBody = "Please add me to, or update my entry on, the WICIP members page.\n\nName:\nInstitution:\nCareer stage (" + stageList + "):\nResearch interests:\nOpen to collaboration (yes/no):\nWebsite or profile link (optional):\n" -%}
+{%- set newBody = "Please add me to, or update my entry on, the WICIP members page.\n\nName:\nInstitution:\nCareer stage (" + stageList + "):\nResearch interests:\nInterest areas (any of: Climate & Migration / Comparative Politics & Democratic Institutions / Development / Gender Politics & Human Rights / Identity Politics & Social Movements / International Relations & Security / Political Economy & Methods):\nOpen to collaboration (yes/no):\nWebsite or profile link (optional):\n" -%}
 <div class="section"><div class="container">
 <div class="prose" style="margin-bottom:1.5rem">
 <p class="lede">Find collaborators across the network. Members range from PhD students to faculty and policy researchers, at {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
