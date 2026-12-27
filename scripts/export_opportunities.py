@@ -53,6 +53,23 @@ OFFTOPIC = re.compile(
     re.I,
 )
 
+# Professional-services and technical posts that pass the field check because
+# the employer is a politics school or the title says "international".
+# Kept only if the title is also plainly academic.
+STAFF = re.compile(
+    r"advis[eo]r|manager|engineer|coordinator|administrator|officer|specialist|"
+    r"recruit|admissions|alumni|stakeholder|public affairs|communications|marketing|"
+    r"finance|accountant|librarian|technician|assistant to|executive assistant|secretary", re.I)
+ACADEMIC = re.compile(
+    r"professor|lecturer|fellow|postdoc|post-doc|post doctoral|postdoctoral|researcher|"
+    r"research (officer|associate|assistant|scientist|scholar)|scholar|phd|studentship|"
+    r"doctoral|instructor|faculty|chair\b|\bdean\b|tenure", re.I)
+# Academic posts in fields outside WICIP's (they match on "climate", "policy", etc.).
+OFFTOPIC_JOBS = re.compile(
+    r"climate (change )?and health|heritage climate|food studies|social care|wind and flood|"
+    r"museum|objects, journeys|spatial data science|urban data science|offshore energy law|"
+    r"farm transformation|educational research", re.I)
+REQ_CODE = re.compile(r"^(REQ_?\d+|R\d{5,}|JR\d+)\s*[-:]?\s*", re.I)
 
 # ---- Cleaning for the Grants and Calls sheets -------------------------------
 # Those sheets are filled from email, so they pick up personal mail, listserv
@@ -143,6 +160,9 @@ for _, r in sheets["Job Postings"].iterrows():
     blob = " ".join(clean(r.get(k)) for k in ("Job Title", "Department/School", "Category"))
     if OFFTOPIC.search(blob) or (not clean(r.get("Category")) and not RELEVANT.search(blob)):
         dropped["off-topic"] += 1; continue
+    if OFFTOPIC_JOBS.search(title) or (STAFF.search(title) and not ACADEMIC.search(title)):
+        dropped["off-topic"] += 1; continue
+    title = REQ_CODE.sub("", title)
     jt = clean(r.get("Job Type"))
     rows.append({
         "kind": "PhD funding" if jt.startswith("PhD") else "Job",

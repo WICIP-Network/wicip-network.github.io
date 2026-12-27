@@ -82,19 +82,6 @@
   },
   {
    "kind": "Job",
-   "type": "Other",
-   "title": "International Student Adviser",
-   "org": "City St George’s, University of London",
-   "unit": "",
-   "region": "",
-   "field": "International Relations",
-   "deadline": "2027-01-03",
-   "deadlineText": "January 3, 2027",
-   "posted": "2026-12-10",
-   "link": "https://www.jobs.ac.uk/job/DTX978/international-student-adviser"
-  },
-  {
-   "kind": "Job",
    "type": "Full Professor",
    "title": "Professor Of Law And Society",
    "org": "Fulda University of Applied Sciences",
@@ -131,32 +118,6 @@
    "deadlineText": "January 4, 2027",
    "posted": "2026-12-09",
    "link": "https://www.jobs.ac.uk/job/DTX434/professor-of-practice-in-public-policy-and-founding-director-of-the-national-strategy-centre"
-  },
-  {
-   "kind": "Job",
-   "type": "Assistant Prof / Lecturer",
-   "title": "Assistant Professor in Climate Change and Health",
-   "org": "London School of Hygiene & Tropical Medicine",
-   "unit": "",
-   "region": "",
-   "field": "Climate/Environment",
-   "deadline": "2027-01-05",
-   "deadlineText": "January 5, 2027",
-   "posted": "2026-12-07",
-   "link": "https://www.jobs.ac.uk/job/DTW603/assistant-professor-in-climate-change-and-health"
-  },
-  {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Lead International Student Advisor",
-   "org": "University of Cambridge",
-   "unit": "",
-   "region": "",
-   "field": "International Relations",
-   "deadline": "2027-01-05",
-   "deadlineText": "January 5, 2027",
-   "posted": "2026-12-10",
-   "link": "https://www.jobs.ac.uk/job/DTX912/lead-international-student-advisor"
   },
   {
    "kind": "Job",
@@ -225,19 +186,6 @@
   },
   {
    "kind": "Job",
-   "type": "Other",
-   "title": "PDRA Offshore Energy Law & Policy - UOD2487",
-   "org": "University of Dundee",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-06",
-   "deadlineText": "January 6, 2027",
-   "posted": "2026-12-10",
-   "link": "https://www.jobs.ac.uk/job/DTX876/pdra-offshore-energy-law-and-policy-uod2487"
-  },
-  {
-   "kind": "Job",
    "type": "Postdoc",
    "title": "Policy Fellow (Private Capital Mobilisation)",
    "org": "London School of Economics and Political Science",
@@ -248,32 +196,6 @@
    "deadlineText": "January 6, 2027",
    "posted": "2026-12-21",
    "link": "https://www.jobs.ac.uk/job/DUA688/policy-fellow-private-capital-mobilisation"
-  },
-  {
-   "kind": "Job",
-   "type": "Postdoc",
-   "title": "Post Doctoral Research Associate in Heritage Climate Science",
-   "org": "University of Oxford",
-   "unit": "",
-   "region": "",
-   "field": "Climate/Environment",
-   "deadline": "2027-01-06",
-   "deadlineText": "January 6, 2027",
-   "posted": "2026-12-10",
-   "link": "https://www.jobs.ac.uk/job/DTX968/post-doctoral-research-associate-in-heritage-climate-science"
-  },
-  {
-   "kind": "Job",
-   "type": "Postdoc",
-   "title": "Assistant or Associate Professorial Research Fellow in Urban Data Science and Geospatial Analytics",
-   "org": "London School of Economics and Political Science",
-   "unit": "",
-   "region": "",
-   "field": "Methods/Computational",
-   "deadline": "2027-01-07",
-   "deadlineText": "January 7, 2027",
-   "posted": "2026-12-04",
-   "link": "https://www.jobs.ac.uk/job/DTW156/assistant-or-associate-professorial-research-fellow-in-urban-data-science-and-geospatial-analytics"
   },
   {
    "kind": "Job",
@@ -291,19 +213,6 @@
   {
    "kind": "PhD funding",
    "type": "PhD/Scholarship",
-   "title": "PhD Studentship - Storylines of Risk Assessment for Wind and Flood Impacts in a Post-Net Zero Climate in the UK",
-   "org": "University of Exeter",
-   "unit": "",
-   "region": "",
-   "field": "Climate/Environment",
-   "deadline": "2027-01-07",
-   "deadlineText": "January 7, 2027",
-   "posted": "2026-11-13",
-   "link": "https://www.jobs.ac.uk/job/DTQ583/phd-studentship-storylines-of-risk-assessment-for-wind-and-flood-impacts-in-a-post-net-zero-climate-in-the-uk"
-  },
-  {
-   "kind": "PhD funding",
-   "type": "PhD/Scholarship",
    "title": "PhD/DPhil Scholarship in Global Governance and Human Security in the 1990s",
    "org": "Nuffield College",
    "unit": "",
@@ -313,6 +222,20 @@
    "deadlineText": "January 7, 2027",
    "posted": "2026-11-17",
    "link": "https://www.jobs.ac.uk/job/DTR362/phd-dphil-scholarship-in-global-governance-and-human-security-in-the-1990s"
+  },
+  {
+   "kind": "Grant",
+   "type": "",
+   "title": "Neil Ker Memorial Fund 2026-2027",
+   "org": "British Academy",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "amount": "",
+   "eligibility": "",
+   "deadline": "2027-01-08",
+   "deadlineText": "January 8, 2027",
+   "link": "http://go.pardot.com/webmail/1076082/4077372263/42151379f9bcb05f22cd4581fe0c000bd9a7dce7a9c012c5491ad41fdd0ce662"
   },
   {
    "kind": "Job",
@@ -354,17 +277,18 @@
    "link": "https://www.jobs.ac.uk/job/DTR311/research-officer-health-and-conflict-in-the-middle-east-and-north-africa"
   },
   {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Alumni Engagement Manager (International)",
-   "org": "University of Southampton",
+   "kind": "Grant",
+   "type": "",
+   "title": "Stein-Arnold Exploration Fund",
+   "org": "British Academy",
    "unit": "",
    "region": "",
-   "field": "International Relations",
-   "deadline": "2027-01-10",
-   "deadlineText": "January 10, 2027",
-   "posted": "2026-12-11",
-   "link": "https://www.jobs.ac.uk/job/DTX893/alumni-engagement-manager-international"
+   "field": "",
+   "amount": "",
+   "eligibility": "",
+   "deadline": "2027-01-08",
+   "deadlineText": "January 8, 2027",
+   "link": "http://go.pardot.com/webmail/1076082/4077778216/42151379f9bcb05f22cd4581fe0c000bd9a7dce7a9c012c5491ad41fdd0ce662"
   },
   {
    "kind": "Call for papers",
@@ -434,45 +358,6 @@
    "link": "https://www.jobs.ac.uk/job/DTJ286/phd-in-economics"
   },
   {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Senior Stakeholder and Public Affairs Officer",
-   "org": "University of Hertfordshire",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-11",
-   "deadlineText": "January 11, 2027",
-   "posted": "2026-12-22",
-   "link": "https://www.jobs.ac.uk/job/DUB131/senior-stakeholder-and-public-affairs-officer"
-  },
-  {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Stakeholder and Public Affairs Officer",
-   "org": "University of Hertfordshire",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-11",
-   "deadlineText": "January 11, 2027",
-   "posted": "2026-12-22",
-   "link": "https://www.jobs.ac.uk/job/DUB132/stakeholder-and-public-affairs-officer"
-  },
-  {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Data Engineer",
-   "org": "London School of Economics and Political Science",
-   "unit": "",
-   "region": "",
-   "field": "Methods/Computational",
-   "deadline": "2027-01-12",
-   "deadlineText": "January 12, 2027",
-   "posted": "2026-12-22",
-   "link": "https://www.jobs.ac.uk/job/DUB322/data-engineer"
-  },
-  {
    "kind": "PhD funding",
    "type": "PhD/Scholarship",
    "title": "Economic and Social Science Research Council PhD Studentships",
@@ -510,19 +395,6 @@
    "deadlineText": "January 12, 2027",
    "posted": "2026-11-02",
    "link": "https://www.jobs.ac.uk/job/DTM632/junior-research-fellowships-2027-28-arts-humanities-social-sciences"
-  },
-  {
-   "kind": "Job",
-   "type": "Assistant Prof / Lecturer",
-   "title": "Lecturer (Above the Bar) Social Policy for Social Care Programme",
-   "org": "University College Cork",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-12",
-   "deadlineText": "January 12, 2027",
-   "posted": "2026-11-02",
-   "link": "https://www.jobs.ac.uk/job/DTM778/lecturer-above-the-bar-social-policy-for-social-care-programme"
   },
   {
    "kind": "Call for papers",
@@ -606,19 +478,6 @@
   },
   {
    "kind": "Job",
-   "type": "Other",
-   "title": "International Partnerships Coordinator",
-   "org": "University of Sheffield",
-   "unit": "",
-   "region": "",
-   "field": "International Relations",
-   "deadline": "2027-01-15",
-   "deadlineText": "January 15, 2027",
-   "posted": "2026-12-21",
-   "link": "https://www.jobs.ac.uk/job/DUA709/international-partnerships-coordinator"
-  },
-  {
-   "kind": "Job",
    "type": "Postdoc",
    "title": "Nuffield / Swiss National Science Foundation Research Officer in AI and Computational Social Science",
    "org": "Nuffield College",
@@ -642,19 +501,6 @@
    "deadlineText": "January 15, 2027",
    "posted": "2026-10-15",
    "link": "https://www.jobs.ac.uk/job/DTD355/phd-scholarships-in-economics-history-law-and-political-and-social-sciences"
-  },
-  {
-   "kind": "Job",
-   "type": "Postdoc",
-   "title": "Postdoctoral Research Associate in Socioeconomics of UK Farm Transformation",
-   "org": "University of Cambridge",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-15",
-   "deadlineText": "January 15, 2027",
-   "posted": "2026-12-16",
-   "link": "https://www.jobs.ac.uk/job/DTZ515/postdoctoral-research-associate-in-socioeconomics-of-uk-farm-transformation"
   },
   {
    "kind": "PhD funding",
@@ -778,19 +624,6 @@
   {
    "kind": "Job",
    "type": "Postdoc",
-   "title": "Postdoctoral position in the project Linking International Assessments and National Register Data for Educational Research (LINK-ED)",
-   "org": "Aarhus University",
-   "unit": "",
-   "region": "",
-   "field": "International Relations, Methods/Computational",
-   "deadline": "2027-01-22",
-   "deadlineText": "January 22, 2027",
-   "posted": "2026-12-22",
-   "link": "https://www.jobs.ac.uk/job/DUB413/postdoctoral-position-in-the-project-linking-international-assessments-and-national-register-data-for-educational-research-link-ed"
-  },
-  {
-   "kind": "Job",
-   "type": "Postdoc",
    "title": "Policy Fellow and Researcher",
    "org": "University of Oxford",
    "unit": "",
@@ -880,19 +713,6 @@
    "deadlineText": "January 31, 2027",
    "posted": "2026-12-08",
    "link": "https://ejobs.apsanet.org/jobs/22799483/florence-levy-kay-postdoctoral-fellowship-in-generative-ai-and-political-science"
-  },
-  {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Following the Tide: Southeast Asian Objects, Journeys and Museum Futures",
-   "org": "University of Hull",
-   "unit": "",
-   "region": "",
-   "field": "",
-   "deadline": "2027-01-31",
-   "deadlineText": "January 31, 2027",
-   "posted": "2026-12-21",
-   "link": "https://www.jobs.ac.uk/job/DUA888/following-the-tide-southeast-asian-objects-journeys-and-museum-futures"
   },
   {
    "kind": "Job",
@@ -1506,19 +1326,6 @@
   {
    "kind": "Job",
    "type": "Assistant Prof / Lecturer",
-   "title": "Assistant Professor in Spatial Data Science",
-   "org": "Florida State University",
-   "unit": "",
-   "region": "",
-   "field": "Methods/Computational",
-   "deadline": "",
-   "deadlineText": "",
-   "posted": "2026-11-10",
-   "link": "https://members.apsanet.org/CAREERS/eJobs/eJobs-Online/JBctl/ViewJob/JobID/17221"
-  },
-  {
-   "kind": "Job",
-   "type": "Assistant Prof / Lecturer",
    "title": "Assistant Professor of American Politics",
    "org": "CUNY-City College of New York, Political Science",
    "unit": "",
@@ -1645,19 +1452,6 @@
    "deadlineText": "",
    "posted": "2026-11-10",
    "link": "https://members.apsanet.org/CAREERS/eJobs/eJobs-Online/JBctl/ViewJob/JobID/17189"
-  },
-  {
-   "kind": "Job",
-   "type": "Assistant Prof / Lecturer",
-   "title": "Assistant Professor, Food Studies",
-   "org": "University of Toronto Scarborough",
-   "unit": "",
-   "region": "Canada",
-   "field": "Food studies",
-   "deadline": "",
-   "deadlineText": "",
-   "posted": "2026-10-28",
-   "link": "https://networks.h-net.org/jobs/70623/university-toronto-scarborough-assistant-professor-food-studies"
   },
   {
    "kind": "Job",
@@ -1907,6 +1701,20 @@
    "deadline": "",
    "deadlineText": "TBC 2026",
    "link": "https://www.ukri.org/opportunity/"
+  },
+  {
+   "kind": "Call for papers",
+   "type": "Call for Papers",
+   "title": "Call for Papers closes on Monday",
+   "org": "ECPR",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "amount": "",
+   "eligibility": "",
+   "deadline": "",
+   "deadlineText": "",
+   "link": "https://ecpr.eu/Events/369"
   },
   {
    "kind": "Grant",
@@ -2593,6 +2401,19 @@
    "link": "https://ejobs.apsanet.org/jobs/22799666/open-field-open-rank-faculty-position-in-political-science"
   },
   {
+   "kind": "Job",
+   "type": "Full Professor",
+   "title": "Open Rank Teaching Professor, School of Public Policy",
+   "org": "Pennsylvania State University",
+   "unit": "Political Science",
+   "region": "USA",
+   "field": "",
+   "deadline": "",
+   "deadlineText": "",
+   "posted": "2026-12-14",
+   "link": "https://ejobs.apsanet.org/jobs/22815787/req-0000084560-open-rank-teaching-professor-school-of-public-policy"
+  },
+  {
    "kind": "Grant",
    "type": "",
    "title": "Open Society Fellowship",
@@ -2910,32 +2731,6 @@
    "deadlineText": "",
    "posted": "2026-12-11",
    "link": "https://ejobs.apsanet.org/jobs/22807940/raymond-frankel-nuclear-security-policy-fellow"
-  },
-  {
-   "kind": "Job",
-   "type": "Full Professor",
-   "title": "REQ_0000084560 Open Rank Teaching Professor, School of Public Policy",
-   "org": "Pennsylvania State University",
-   "unit": "Political Science",
-   "region": "USA",
-   "field": "",
-   "deadline": "",
-   "deadlineText": "",
-   "posted": "2026-12-14",
-   "link": "https://ejobs.apsanet.org/jobs/22815787/req-0000084560-open-rank-teaching-professor-school-of-public-policy"
-  },
-  {
-   "kind": "Job",
-   "type": "Other",
-   "title": "Research Data Engineer",
-   "org": "Princeton University",
-   "unit": "",
-   "region": "",
-   "field": "Methods/Computational",
-   "deadline": "",
-   "deadlineText": "",
-   "posted": "2026-12-02",
-   "link": "https://members.apsanet.org/CAREERS/eJobs/eJobs-Online/JBctl/ViewJob/JobID/17271"
   },
   {
    "kind": "Job",
