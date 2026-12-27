@@ -74,6 +74,19 @@
    "link": ""
   },
   {
+   "name": "Elisa D'Amico",
+   "institution": "University College Dublin",
+   "stage": "Faculty",
+   "interests": "Climate change and conflict, environmental politics, migration, mediation and peace processes",
+   "areas": [
+    "Climate & Migration",
+    "International Relations & Security"
+   ],
+   "collab": "yes",
+   "groups": [],
+   "link": "https://www.elisadamico.net/"
+  },
+  {
    "name": "Naela Elmore",
    "institution": "UT Dallas",
    "stage": "PhD student",
@@ -202,6 +215,19 @@
    "link": ""
   },
   {
+   "name": "Beatriz Lasheras Mas",
+   "institution": "University of Vienna",
+   "stage": "",
+   "interests": "",
+   "areas": [
+    "Comparative Politics & Democratic Institutions"
+   ],
+   "collab": "",
+   "groups": [],
+   "link": "",
+   "sortAs": "Lasheras"
+  },
+  {
    "name": "Jaeyoung Lee",
    "institution": "University of Illinois Urbana-Champaign",
    "stage": "",
@@ -269,18 +295,6 @@
    "link": ""
   },
   {
-   "name": "Beatriz Lasheras Mas",
-   "institution": "Department of Government, University of Vienna",
-   "stage": "",
-   "interests": "",
-   "areas": [
-    "Comparative Politics & Democratic Institutions"
-   ],
-   "collab": "",
-   "groups": [],
-   "link": ""
-  },
-  {
    "name": "Tahlia Mullen",
    "institution": "University of Konstanz",
    "stage": "PhD student",
@@ -329,6 +343,16 @@
    "areas": [
     "Comparative Politics & Democratic Institutions"
    ],
+   "collab": "",
+   "groups": [],
+   "link": ""
+  },
+  {
+   "name": "Betül Özturan",
+   "institution": "Boston College",
+   "stage": "PhD student",
+   "interests": "Peace and conflict; definitions of terrorism; alliance choices and post-conflict democratization",
+   "areas": [],
    "collab": "",
    "groups": [],
    "link": ""
@@ -410,7 +434,7 @@
   },
   {
    "name": "Tharindi Rangoda",
-   "institution": "university of malaya",
+   "institution": "University of Malaya",
    "stage": "Master's student",
    "interests": "Global political movements, Gender in international politics and development. politics in science diplomacy and research",
    "areas": [
@@ -635,16 +659,6 @@
     "Gender Politics & Human Rights",
     "Political Economy & Methods"
    ],
-   "collab": "",
-   "groups": [],
-   "link": ""
-  },
-  {
-   "name": "Betül Özturan",
-   "institution": "PhD candidate, Boston College",
-   "stage": "",
-   "interests": "Peace and conflict; definitions of terrorism; alliance choices and post-conflict democratization",
-   "areas": [],
    "collab": "",
    "groups": [],
    "link": ""
