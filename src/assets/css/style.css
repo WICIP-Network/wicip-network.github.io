@@ -567,6 +567,11 @@ a.link-card:hover { border-color: var(--peach); }
 .member-areas { color: var(--text-muted); font-size: 0.85rem; line-height: 1.45; }
 .member-stage { display: block; line-height: 1.3; font-weight: 400; font-size: 0.8rem; color: var(--amber); margin-top: 0.1rem; }
 .member-collab { display: inline-block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: #0a0a0a; background: var(--gradient); padding: 0.1rem 0.5rem; border-radius: 999px; }
+.member-collab-link { text-decoration: none; cursor: pointer; }
+.member-collab-link .collab-hover { display: none; }
+.member-collab-link:hover .collab-label, .member-collab-link:focus-visible .collab-label { display: none; }
+.member-collab-link:hover .collab-hover, .member-collab-link:focus-visible .collab-hover { display: inline; }
+.member-collab-link:hover, .member-collab-link:focus-visible { color: #0a0a0a; filter: brightness(1.08); }
 .member-links { white-space: nowrap; }
 .member-edit { margin-left: 0.6rem; font-size: 0.78rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .member-edit:hover { color: var(--accent); }
