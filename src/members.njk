@@ -7,23 +7,25 @@ permalink: /members/
 ogImage: /assets/img/og/wicip-members.jpg
 ---
 {%- set areas = members.members | uniqueValues("areas") -%}
+{%- set stages = members.members | uniqueValues("stage") -%}
 <div class="section"><div class="container">
 <div class="prose" style="margin-bottom:1.5rem">
 <p class="lede">Members of the network, from PhD students to faculty and practitioners, across {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
-<p>Use the filters to find people working in your area, then say hello on the mailing list or at the next meeting. To change your entry or be added, <a href="mailto:{{ site.email }}?subject=WICIP%20member%20listing">email the organizer</a>.</p>
+<p>Use the filters to find people working in your area, then say hello on the mailing list or at the next meeting.</p>
+<p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('WICIP member listing' | urlencode) + '&body=' + ('Please add me to, or update my entry on, the WICIP members page.\n\nName:\nInstitution:\nCareer stage (PhD student / Postdoc / Early-career faculty / Mid-career faculty / Senior faculty / Practitioner / Other):\nResearch interests:\nWebsite or profile link (optional):\nShow me on the website (yes/no): yes\n' | urlencode)) }}">Add or update your listing</a></p>
 </div>
 <div class="lib-tools">
 <input class="lib-search" type="search" placeholder="Search names, institutions, and research interests" aria-label="Search members">
 <div class="news-filters" role="group" aria-label="Filter by interest area"><button type="button" class="news-filter" data-tag="all" aria-pressed="true">All</button>{% for a in areas %}<button type="button" class="news-filter" data-tag="{{ a }}" aria-pressed="false">{{ a }}</button>{% endfor %}</div>
+{% if stages | length %}<div class="news-filters" role="group" aria-label="Filter by career stage">{% for st in stages %}<button type="button" class="news-filter" data-tag="{{ st }}" aria-pressed="false">{{ st }}</button>{% endfor %}</div>{% endif %}
 </div>
-<div class="link-cards">
-{% for m in members.members %}<div class="link-card lib-card member-card" data-tags="{{ m.areas | join('|') }}" data-text="{{ m.name }} {{ m.institution }} {{ m.interests }} {{ m.areas | join(' ') }}">
-<h3>{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
-{% if m.institution %}<p class="member-inst">{{ m.institution }}</p>{% endif %}
-{% if m.interests %}<p>{{ m.interests }}</p>{% endif %}
-{% if m.areas | length %}<ul class="chip-list">{% for a in m.areas %}<li><span class="tag-chip">{{ a }}</span></li>{% endfor %}</ul>{% endif %}
-</div>
-{% endfor %}</div>
+<ul class="member-list">
+{% for m in members.members %}<li class="lib-card member-row" data-tags="{{ m.areas | join('|') }}{% if m.stage %}|{{ m.stage }}{% endif %}" data-text="{{ m.name }} {{ m.institution }} {{ m.stage }} {{ m.interests }} {{ m.areas | join(' ') }}">
+<span class="member-name">{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}{% if m.stage %}<span class="member-stage">{{ m.stage }}</span>{% endif %}</span>
+<span class="member-inst">{{ m.institution }}</span>
+<span class="member-areas">{% if m.interests %}{{ m.interests }}{% if m.areas | length %} · {% endif %}{% endif %}{{ m.areas | join(" · ") }}<a class="member-edit" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + (('WICIP listing update: ' + m.name) | urlencode) + '&body=' + (('Please update my WICIP listing. Edit anything below that is wrong.\n\nName: ' + m.name + '\nInstitution: ' + m.institution + '\nCareer stage: ' + (m.stage or '') + '\nResearch interests: ' + m.interests + '\nInterest areas: ' + (m.areas | join(', ')) + '\nWebsite or profile link: ' + m.link + '\nShow me on the website (yes/no): yes\n') | urlencode)) }}" aria-label="Update the listing for {{ m.name }}">Update</a></span>
+</li>
+{% endfor %}</ul>
 <p class="lib-empty" hidden>No members match that search.</p>
 </div></div>
 <script src="/assets/js/library.js?v={{ buildId }}" defer></script>

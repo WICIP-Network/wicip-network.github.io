@@ -35,6 +35,7 @@ try {
     .map(({ properties: p }) => ({
       name: text(p["Name"]),
       institution: text(p["Institution"]),
+      stage: p["Career stage"]?.select?.name || "",
       interests: text(p["Research interests"]),
       areas: multi(p["Interest areas"]),
       groups: multi(p["Groups"]),
