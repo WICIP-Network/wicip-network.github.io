@@ -14,8 +14,8 @@ ogImage: /assets/img/og/wicip-members.jpg
 <div class="section"><div class="container">
 <div class="prose" style="margin-bottom:1.5rem">
 <p class="lede">Find collaborators across the network. Members range from PhD students to faculty and policy researchers, at {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
-<p>Filter by research area or career stage, or show only members who are open to collaboration, then get in touch on the mailing list or at the next meeting. Use the links on your own row to update your details or take yourself off this page.</p>
-<p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('WICIP members page: add or update me' | urlencode) + '&body=' + (newBody | urlencode)) }}">Add or update yourself</a></p>
+<p>Filter by research area or career stage, or show only members who are open to collaboration, then get in touch on the mailing list or at the next meeting. You can add, update, or remove your own listing at any time.</p>
+<p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('WICIP members page: add or update me' | urlencode) + '&body=' + (newBody | urlencode)) }}">Add or update yourself</a><a class="member-remove" href="mailto:{{ site.email }}?subject={{ 'WICIP members page: remove me' | urlencode }}&body={{ 'Please remove my listing from the WICIP members page. I will stay on the mailing list.\n\nName:\n' | urlencode }}">Remove yourself</a></p>
 </div>
 <div class="lib-tools">
 <input class="lib-search" type="search" placeholder="Search names, institutions, and research interests" aria-label="Search members">
@@ -25,11 +25,10 @@ ogImage: /assets/img/og/wicip-members.jpg
 <ul class="member-list">
 {% for m in members.members %}
 {%- set open = m.collab == "yes" -%}
-{%- set upd = "Please update my WICIP listing. Change anything below that is wrong.\n\nName: " + m.name + "\nInstitution: " + m.institution + "\nCareer stage (" + stageList + "): " + (m.stage or "") + "\nResearch interests: " + m.interests + "\nInterest areas: " + (m.areas | join(", ")) + "\nOpen to collaboration (yes/no): " + (m.collab or "") + "\nWebsite or profile link: " + m.link + "\n" -%}
 <li class="lib-card member-row" data-tags="{{ m.areas | join('|') }}{% if m.stage %}|{{ m.stage }}{% endif %}{% if open %}|Open to collaboration{% endif %}" data-text="{{ m.name }} {{ m.institution }} {{ m.stage }} {{ m.interests }} {{ m.areas | join(' ') }}">
 <span class="member-name">{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}{% if m.stage %}<span class="member-stage">{{ m.stage }}</span>{% endif %}{% if open %}<span class="member-collab">Open to collaboration</span>{% endif %}</span>
 <span class="member-inst">{{ m.institution }}</span>
-<span class="member-areas">{% if m.interests %}{{ m.interests }}{% if m.areas | length %} · {% endif %}{% endif %}{{ m.areas | join(" · ") }}<span class="member-links"><a class="member-edit" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + (('Update my WICIP listing: ' + m.name) | urlencode) + '&body=' + (upd | urlencode)) }}" aria-label="Update the listing for {{ m.name }}">Update</a><a class="member-edit" href="mailto:{{ site.email }}?subject={{ ('Remove me from the WICIP members page: ' + m.name) | urlencode }}&body={{ ('Please remove my listing (' + m.name + ') from the WICIP members page. I will stay on the mailing list.\n') | urlencode }}" aria-label="Remove {{ m.name }} from this page">Remove</a></span></span>
+<span class="member-areas">{% if m.interests %}{{ m.interests }}{% if m.areas | length %} · {% endif %}{% endif %}{{ m.areas | join(" · ") }}</span>
 </li>
 {% endfor %}</ul>
 <p class="lib-empty" hidden>No members match yet. Collaboration preferences are being collected, so check back soon.</p>

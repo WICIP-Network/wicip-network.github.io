@@ -571,6 +571,8 @@ a.link-card:hover { border-color: var(--peach); }
 .member-edit { margin-left: 0.6rem; font-size: 0.78rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .member-edit:hover { color: var(--accent); }
 .member-update-all { margin-top: 0.25rem; }
+.member-remove { margin-left: 1.25rem; font-size: 0.9rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.member-remove:hover { color: var(--accent); }
 @media (max-width: 720px) {
   .member-row { grid-template-columns: 1fr; gap: 0.15rem; }
 }
