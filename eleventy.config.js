@@ -10,6 +10,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
   // Build date, used to tell past meetings from upcoming ones.
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));
+  // Deadlines on or before this date get a "Closing soon" tag (the site rebuilds daily).
+  eleventyConfig.addGlobalData("soon", () => new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10));
 
   // The opportunities still open on the day the site is built. The site rebuilds
   // every morning (see deploy.yml), so expired items drop off without a new export.

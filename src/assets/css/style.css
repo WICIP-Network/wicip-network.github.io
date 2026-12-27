@@ -622,3 +622,5 @@ a.link-card:hover { border-color: var(--peach); }
 .opp-help { border-left: 3px solid var(--amber); background: var(--surface); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; }
 
 .opp-posted { margin: 0.2rem 0 0 !important; font-size: 0.8rem; color: var(--text-muted); }
+.soon-chip { margin-left: 0.4rem; background: var(--amber) !important; color: #0a0a0a !important; border-color: var(--amber) !important; font-weight: 700; }
+.opp-table .soon-chip { margin-left: 0; margin-top: 0.25rem; display: inline-block; font-size: 0.7rem; }

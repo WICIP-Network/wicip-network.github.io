@@ -23,7 +23,7 @@ ogImage: /assets/img/og/wicip-opportunities.jpg
 </div>
 <div class="link-cards opp-cards">
 {% for o in openOpportunities %}<div class="link-card lib-card" data-tags="{{ o.kind }}" data-text="{{ o.title }} {{ o.org }} {{ o.unit }} {{ o.region }} {{ o.field }} {{ o.type }} {{ o.kind }}">
-<p class="post-tag"><span class="tag-chip kind-chip">{{ o.kind }}</span>{% if o.type and o.type != "Other" and o.kind != "PhD funding" %} {{ o.type }}{% endif %}</p>
+<p class="post-tag"><span class="tag-chip kind-chip">{{ o.kind }}</span>{% if o.deadline and o.deadline <= soon %}<span class="tag-chip soon-chip">Closing soon</span>{% endif %}{% if o.type and o.type != "Other" and o.kind != "PhD funding" %} {{ o.type }}{% endif %}</p>
 <h3>{% if o.link %}<a href="{{ o.link }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h3>
 <p class="opp-meta">{% if o.org %}<span>{{ o.org }}{% if o.unit %}, {{ o.unit }}{% endif %}</span>{% endif %}{% if o.region %}<span>{{ o.region }}</span>{% endif %}{% if o.amount %}<span>{{ o.amount }}</span>{% endif %}</p>
 {% if o.field and o.kind == "Grant" %}<p>{{ o.field }}</p>{% endif %}
@@ -41,7 +41,7 @@ ogImage: /assets/img/og/wicip-opportunities.jpg
 <td>{{ o.org }}{% if o.unit %}<br><small>{{ o.unit }}</small>{% endif %}</td>
 <td>{{ o.region }}</td>
 <td>{{ o.amount }}</td>
-<td data-sort="{{ o.deadline or '9999' }}">{{ o.deadlineText or "Not listed" }}</td>
+<td data-sort="{{ o.deadline or '9999' }}">{{ o.deadlineText or "Not listed" }}{% if o.deadline and o.deadline <= soon %}<br><span class="tag-chip soon-chip">Closing soon</span>{% endif %}</td>
 <td data-sort="{{ o.posted or o.added or '0000' }}">{% if o.posted %}{{ o.posted | longDate }}{% elif o.added %}{{ o.added | longDate }}<br><small>added</small>{% endif %}</td>
 </tr>
 {% endfor %}</tbody>
