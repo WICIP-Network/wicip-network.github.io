@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every morning so expired opportunities drop off, the next meeting
+  # moves on, and member changes made in Notion appear.
+  schedule:
+    - cron: "0 6 * * *"
 
 permissions:
   contents: read
@@ -25,6 +29,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Members from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: node scripts/members_from_notion.mjs
       # A repo named <org>.github.io is served from the root. Any other repo
       # without a custom domain (no src/CNAME) is served from /<repo>/, so its
       # links are built with that prefix.

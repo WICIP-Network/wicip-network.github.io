@@ -1,5 +1,7 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
+import ExcelJS from "exceljs";
+import { readFileSync, mkdirSync } from "node:fs";
 
 const md = markdownIt({ html: true });
 
@@ -8,6 +10,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
   // Build date, used to tell past meetings from upcoming ones.
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));
+
+  // The opportunities still open on the day the site is built. The site rebuilds
+  // every morning (see deploy.yml), so expired items drop off without a new export.
+  const openOpportunities = () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const data = JSON.parse(readFileSync("src/_data/opportunities.json", "utf8"));
+    return data.items.filter((o) => !o.deadline || o.deadline >= today);
+  };
+  eleventyConfig.addGlobalData("openOpportunities", openOpportunities);
 
   // Until the wicipnetwork.org domain is connected, GitHub serves the site from
   // a sub-folder (/wicip-network/). The deploy workflow sets PATH_PREFIX for that,
@@ -45,6 +56,30 @@ export default function (eleventyConfig) {
         : tag.replace(/>$/, ' rel="noopener">');
       return withRel.replace(/>$/, ' target="_blank">');
     });
+  });
+
+  // Excel download of the open opportunities, one sheet per type, written after
+  // each build to /opportunities/wicip-opportunities.xlsx.
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const items = openOpportunities();
+    const book = new ExcelJS.Workbook();
+    const columns = [
+      ["Type", "type", 18], ["Title", "title", 60], ["Organization", "org", 32], ["Department", "unit", 28],
+      ["Region", "region", 16], ["Field", "field", 24], ["Amount", "amount", 18],
+      ["Deadline", "deadlineText", 20], ["Link", "link", 50], ["Date posted", "posted", 14],
+    ];
+    for (const [sheet, kind] of [["Jobs", "Job"], ["PhD funding", "PhD funding"], ["Grants", "Grant"], ["Calls for papers", "Call for papers"]]) {
+      const ws = book.addWorksheet(sheet, { views: [{ state: "frozen", ySplit: 1 }] });
+      ws.columns = columns.map(([header, key, width]) => ({ header, key, width }));
+      ws.getRow(1).font = { bold: true };
+      for (const o of items.filter((i) => i.kind === kind)) {
+        const row = ws.addRow(Object.fromEntries(columns.map(([, key]) => [key, o[key] || ""])));
+        if (o.link) row.getCell("link").value = { text: o.link, hyperlink: o.link };
+      }
+      ws.autoFilter = { from: "A1", to: { row: 1, column: columns.length } };
+    }
+    mkdirSync(`${dir.output}/opportunities`, { recursive: true });
+    await book.xlsx.writeFile(`${dir.output}/opportunities/wicip-opportunities.xlsx`);
   });
 
   return {
