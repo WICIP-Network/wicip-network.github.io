@@ -41,12 +41,65 @@ RELEVANT = re.compile(
 )
 # Natural-science and engineering titles that slip through on "climate" or
 # "migration" (animal migration, climate modelling, infrastructure).
+# Calls from outside the social sciences that reach the inbox through
+# interdisciplinary lists.
+OFFTOPIC_CALLS = re.compile(
+    r"quaternary|art and the city|huntington library|infectious|exposures and health|"
+    r"cluster (1 )?health|travel medicine|history of discoveries|cyber security innovation|open-source software", re.I)
 OFFTOPIC = re.compile(
     r"cloud|precipitation|rainfall|hydrolog|mangrove|seal\b|biodiversity|"
     r"aircraft|railway|historic buildings|climate model|extreme weather|air pollution|"
     r"\bCENTA\b|EPSRC|\bCDT\b|elite sport",
     re.I,
 )
+
+
+# ---- Cleaning for the Grants and Calls sheets -------------------------------
+# Those sheets are filled from email, so they pick up personal mail, listserv
+# names in place of funders, webinars, and last year's calls. Everything below
+# is deliberately conservative: when in doubt an item is left out of the public
+# site (it stays in the spreadsheet).
+
+# Things that are someone's own correspondence, not a public call.
+PERSONAL = re.compile(r"\bdecision\b|^deadline for\b|^fellowship at\b|your application|shortlist|interview", re.I)
+# Events and notices that are not calls anyone can apply to.
+NOISE = re.compile(
+    r"webinar|info ?day|brokerage|registration open|to host the|jobs bulletin|"
+    r"graduate studies information|virtual event|job opening|cluster and theme leader", re.I)
+# Funder column values that are really the mailing list the item came through.
+NOT_AN_ORG = {"email", "women in conflict studies", "h-net environment", "polmeth listserv", "listserv"}
+PREFIX = re.compile(
+    r"^(accepting applications|announcement|call for applications|deadline approaching|funding call|"
+    r"reminder|new|open call|(one|two|three) (days?|weeks?|months?) left to app?l?y)\s*[:\u2013\u2014-]\s*", re.I)
+
+
+def tidy_title(t):
+    t = re.sub(r"\s+", " ", t).strip()
+    t = PREFIX.sub("", t)
+    return t[:1].upper() + t[1:]
+
+
+def dedupe_key(kind, t):
+    t = re.sub(r"\b(19|20)\d{2}(\s*[-/]\s*(19|20)?\d{2})?\b", " ", t.lower())
+    t = re.sub(r"next deadline.*$|\b\d{2}\s*-\s*\d{2}\b|^ushmm\s+", " ", t)
+    return kind + "|" + " ".join(re.findall(r"[a-z0-9]+", t))
+
+
+def stale_by_title(title, has_deadline):
+    """An undated item whose title names only this year or earlier is last
+    cycle's call once we are in the second half of that year."""
+    if has_deadline:
+        return False
+    years = [int(y) for y in re.findall(r"\b(20\d{2})\b", title)]
+    if not years:
+        return False
+    cutoff = TODAY.year if TODAY.month >= 7 else TODAY.year - 1
+    return max(years) <= cutoff
+
+
+def email_month(notes):
+    m = re.search(r"From email (\d{4}-\d{2}-\d{2})", notes or "")
+    return datetime.fromisoformat(m.group(1)).date() if m else None
 
 
 def clean(v):
@@ -76,7 +129,7 @@ def private(title):
 
 
 sheets = pd.read_excel(XLSX, sheet_name=None)
-rows, dropped = [], {"expired": 0, "off-topic": 0, "private": 0}
+rows, dropped = [], {"expired": 0, "off-topic": 0, "private": 0, "not a call": 0, "stale": 0, "duplicate": 0, "no link or deadline": 0}
 
 for _, r in sheets["Job Postings"].iterrows():
     title = clean(r.get("Job Title"))
@@ -111,22 +164,48 @@ for sheet, kind in (("Grants", "Grant"), ("Conferences & CFPs", "Call for papers
             continue
         if scraper._grant_is_expired(r.get("Deadline")):
             dropped["expired"] += 1; continue
-        if private(title):
+        org = clean(r.get("Funder/Organization"))
+        link = safe_link(r.get("Link/Application"))
+        if private(title) or PERSONAL.search(title) or (org.lower() == "email" and not link):
             dropped["private"] += 1; continue
+        if NOISE.search(title):
+            dropped["not a call"] += 1; continue
+        if OFFTOPIC.search(title) or OFFTOPIC_CALLS.search(title + " " + org):
+            dropped["off-topic"] += 1; continue
         iso, text = deadline_fields(r.get("Deadline"))
+        sent = email_month(clean(r.get("Notes")))
+        if stale_by_title(title, bool(iso)) or (not iso and not text and sent and (TODAY - sent).days > 180):
+            dropped["stale"] += 1; continue
+        if not link and not text:
+            dropped["no link or deadline"] += 1; continue
+        title = tidy_title(title)
+        if org.lower() in NOT_AN_ORG:
+            org = ""
         rows.append({
             "kind": kind,
             "type": clean(r.get("Field/Focus")) if kind == "Call for papers" else "",
             "title": title,
-            "org": clean(r.get("Funder/Organization")),
+            "org": org,
             "unit": "",
             "region": clean(r.get("Country/Region")),
             "field": clean(r.get("Field/Focus")) if kind == "Grant" else "",
             "amount": clean(r.get("Amount")) if kind == "Grant" else "",
             "eligibility": clean(r.get("Eligibility")),
             "deadline": iso, "deadlineText": text,
-            "link": safe_link(r.get("Link/Application")),
+            "link": link,
         })
+
+# Keep one row per call: the version with a link, then a deadline, then the most detail.
+best = {}
+for x in rows:
+    k = dedupe_key(x["kind"], x["title"]) if x["kind"] in ("Grant", "Call for papers") else id(x)
+    score = (bool(x["link"]), bool(x["deadline"]), bool(x["deadlineText"]), len(x["org"]))
+    if k in best:
+        dropped["duplicate"] += 1
+        if score <= best[k][0]:
+            continue
+    best[k] = (score, x)
+rows = [x for _, x in best.values()]
 
 # Dated deadlines first, soonest at the top; rolling and undated calls after.
 rows.sort(key=lambda x: (x["deadline"] == "", x["deadline"], x["title"].lower()))
