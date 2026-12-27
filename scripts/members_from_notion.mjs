@@ -36,6 +36,7 @@ try {
       name: text(p["Name"]),
       institution: text(p["Institution"]),
       stage: p["Career stage"]?.select?.name || "",
+      collab: (p["Open to collaboration"]?.select?.name || "").toLowerCase(),
       interests: text(p["Research interests"]),
       areas: multi(p["Interest areas"]),
       groups: multi(p["Groups"]),

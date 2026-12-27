@@ -2,30 +2,36 @@
 layout: base.njk
 title: Members
 heading: Members
-description: Members of the WICIP Network and the research they work on.
+description: Find collaborators in the WICIP Network by research area and career stage.
 permalink: /members/
 ogImage: /assets/img/og/wicip-members.jpg
 ---
 {%- set areas = members.members | uniqueValues("areas") -%}
-{%- set stages = members.members | uniqueValues("stage") -%}
+{%- set present = members.members | uniqueValues("stage") -%}
+{%- set stages = [] -%}{% for st in ["Undergraduate or recent graduate", "Master's student", "PhD student", "Postdoc", "Faculty", "Policy or non-academic research", "Other"] %}{% if st in present %}{% set stages = (stages.push(st), stages) %}{% endif %}{% endfor %}
+{%- set stageList = "PhD student / Master's student / Undergraduate or recent graduate / Postdoc / Faculty / Policy or non-academic research / Other" -%}
+{%- set newBody = "Please add me to the WICIP members page.\n\nName:\nInstitution:\nCareer stage (" + stageList + "):\nResearch interests:\nOpen to collaboration (yes/no):\nWebsite or profile link (optional):\n" -%}
 <div class="section"><div class="container">
 <div class="prose" style="margin-bottom:1.5rem">
-<p class="lede">Members of the network, from PhD students to faculty and practitioners, across {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
-<p>Use the filters to find people working in your area, then say hello on the mailing list or at the next meeting.</p>
-<p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('WICIP member listing' | urlencode) + '&body=' + ('Please add me to, or update my entry on, the WICIP members page.\n\nName:\nInstitution:\nCareer stage (PhD student / Postdoc / Early-career faculty / Mid-career faculty / Senior faculty / Practitioner / Other):\nResearch interests:\nWebsite or profile link (optional):\nShow me on the website (yes/no): yes\n' | urlencode)) }}">Add or update your listing</a></p>
+<p class="lede">Find collaborators across the network. Members range from PhD students to faculty and policy researchers, at {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
+<p>Filter by research area or career stage, or show only members who are open to collaboration, then get in touch on the mailing list or at the next meeting. Use the links on your own row to update your details or take yourself off this page.</p>
+<p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('Add me to the WICIP members page' | urlencode) + '&body=' + (newBody | urlencode)) }}">Add yourself</a></p>
 </div>
 <div class="lib-tools">
 <input class="lib-search" type="search" placeholder="Search names, institutions, and research interests" aria-label="Search members">
-<div class="news-filters" role="group" aria-label="Filter by interest area"><button type="button" class="news-filter" data-tag="all" aria-pressed="true">All</button>{% for a in areas %}<button type="button" class="news-filter" data-tag="{{ a }}" aria-pressed="false">{{ a }}</button>{% endfor %}</div>
-{% if stages | length %}<div class="news-filters" role="group" aria-label="Filter by career stage">{% for st in stages %}<button type="button" class="news-filter" data-tag="{{ st }}" aria-pressed="false">{{ st }}</button>{% endfor %}</div>{% endif %}
+<div class="news-filters" role="group" aria-label="Filter members"><button type="button" class="news-filter" data-tag="all" aria-pressed="true">All</button><button type="button" class="news-filter collab-filter" data-tag="Open to collaboration" aria-pressed="false">Open to collaboration</button>{% for st in stages %}<button type="button" class="news-filter" data-tag="{{ st }}" aria-pressed="false">{{ st }}</button>{% endfor %}</div>
+<div class="news-filters" role="group" aria-label="Filter by research area">{% for a in areas %}<button type="button" class="news-filter" data-tag="{{ a }}" aria-pressed="false">{{ a }}</button>{% endfor %}</div>
 </div>
 <ul class="member-list">
-{% for m in members.members %}<li class="lib-card member-row" data-tags="{{ m.areas | join('|') }}{% if m.stage %}|{{ m.stage }}{% endif %}" data-text="{{ m.name }} {{ m.institution }} {{ m.stage }} {{ m.interests }} {{ m.areas | join(' ') }}">
-<span class="member-name">{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}{% if m.stage %}<span class="member-stage">{{ m.stage }}</span>{% endif %}</span>
+{% for m in members.members %}
+{%- set open = m.collab == "yes" -%}
+{%- set upd = "Please update my WICIP listing. Change anything below that is wrong.\n\nName: " + m.name + "\nInstitution: " + m.institution + "\nCareer stage (" + stageList + "): " + (m.stage or "") + "\nResearch interests: " + m.interests + "\nInterest areas: " + (m.areas | join(", ")) + "\nOpen to collaboration (yes/no): " + (m.collab or "") + "\nWebsite or profile link: " + m.link + "\n" -%}
+<li class="lib-card member-row" data-tags="{{ m.areas | join('|') }}{% if m.stage %}|{{ m.stage }}{% endif %}{% if open %}|Open to collaboration{% endif %}" data-text="{{ m.name }} {{ m.institution }} {{ m.stage }} {{ m.interests }} {{ m.areas | join(' ') }}">
+<span class="member-name">{% if m.link %}<a href="{{ m.link }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}{% if m.stage %}<span class="member-stage">{{ m.stage }}</span>{% endif %}{% if open %}<span class="member-collab">Open to collaboration</span>{% endif %}</span>
 <span class="member-inst">{{ m.institution }}</span>
-<span class="member-areas">{% if m.interests %}{{ m.interests }}{% if m.areas | length %} · {% endif %}{% endif %}{{ m.areas | join(" · ") }}<a class="member-edit" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + (('WICIP listing update: ' + m.name) | urlencode) + '&body=' + (('Please update my WICIP listing. Edit anything below that is wrong.\n\nName: ' + m.name + '\nInstitution: ' + m.institution + '\nCareer stage: ' + (m.stage or '') + '\nResearch interests: ' + m.interests + '\nInterest areas: ' + (m.areas | join(', ')) + '\nWebsite or profile link: ' + m.link + '\nShow me on the website (yes/no): yes\n') | urlencode)) }}" aria-label="Update the listing for {{ m.name }}">Update</a></span>
+<span class="member-areas">{% if m.interests %}{{ m.interests }}{% if m.areas | length %} · {% endif %}{% endif %}{{ m.areas | join(" · ") }}<span class="member-links"><a class="member-edit" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + (('Update my WICIP listing: ' + m.name) | urlencode) + '&body=' + (upd | urlencode)) }}" aria-label="Update the listing for {{ m.name }}">Update</a><a class="member-edit" href="mailto:{{ site.email }}?subject={{ ('Remove me from the WICIP members page: ' + m.name) | urlencode }}&body={{ ('Please remove my listing (' + m.name + ') from the WICIP members page. I will stay on the mailing list.\n') | urlencode }}" aria-label="Remove {{ m.name }} from this page">Remove</a></span></span>
 </li>
 {% endfor %}</ul>
-<p class="lib-empty" hidden>No members match that search.</p>
+<p class="lib-empty" hidden>No members match yet. Collaboration preferences are being collected, so check back soon.</p>
 </div></div>
 <script src="/assets/js/library.js?v={{ buildId }}" defer></script>
