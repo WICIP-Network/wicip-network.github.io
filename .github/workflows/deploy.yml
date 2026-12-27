@@ -55,3 +55,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Safety net for the Monday run on Elisa's Mac. If the opportunities list has
+  # not been refreshed for 9 days (Mac off, sign-in expired, push failing), this
+  # job fails, and GitHub emails the account that owns the schedule. The site
+  # itself still deploys.
+  freshness:
+    name: Check the weekly update ran
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Opportunities updated in the last 9 days
+        run: |
+          updated=$(python3 -c "import json;print(json.load(open('src/_data/opportunities.json'))['updated'])")
+          age=$(( ( $(date -u +%s) - $(date -u -d "$updated" +%s) ) / 86400 ))
+          echo "Opportunities last updated $updated ($age days ago)"
+          if [ "$age" -gt 9 ]; then
+            echo "::error::The weekly jobs update has not run since $updated. Check the Mac and newsletter/logs/auto_jobs.log."
+            exit 1
+          fi
