@@ -13,7 +13,11 @@
           "venue": "Hilton Atlanta and Atlanta Marriott Marquis",
           "extra": "Virtual sessions run March 2 to 5.",
           "url": "https://www.isanet.org/Conferences/ISA2027",
-          "meetup": { "date": "", "time": "", "place": "" },
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
           "chat": ""
         },
         {
@@ -25,7 +29,32 @@
           "venue": "Palmer House Hilton",
           "extra": "",
           "url": "https://www.mpsanet.org/conference/",
-          "meetup": { "date": "", "time": "", "place": "" },
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
+          "chat": ""
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "conferences": [
+        {
+          "name": "APSA 2026",
+          "fullName": "American Political Science Association Annual Meeting & Exhibition",
+          "start": "2026-09-03",
+          "end": "2026-09-06",
+          "city": "Boston, MA",
+          "venue": "Hynes Convention Center",
+          "extra": "",
+          "url": "https://connect.apsanet.org/apsa2026/",
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
           "chat": ""
         }
       ]

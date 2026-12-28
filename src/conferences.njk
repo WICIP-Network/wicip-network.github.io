@@ -9,16 +9,21 @@ permalink: /conferences/
 <p class="lede">When members are at the same conference, WICIP holds an in-person meetup so people who know each other from Zoom can finally meet.</p>
 <p>The WICIP WhatsApp community has a Conferences & meetups chat for arranging meetups, finding someone to share a room with, and seeing who else is presenting.{% if site.whatsapp %} <a href="{{ site.whatsapp }}">Join the WhatsApp community</a>.{% else %} The community opens in January, and the link will go out on the mailing list.{% endif %} Going to a conference that isn’t listed? <a href="mailto:{{ site.email }}?subject=WICIP%20conference%20meetup">Let the organizer know</a>.</p>
 
-{% for y in conferences.years %}
-<h2>{{ y.year }}</h2>
-<div class="conf-list">
-{% for c in y.conferences %}<div class="link-card conf-card{% if c.end < today %} done{% endif %}">
-<p class="post-tag">{{ c.start | longDate | replace(", " + y.year, "") }} to {{ c.end | longDate }}</p>
+{% set allConfs = [] %}{% for y in conferences.years %}{% for c in y.conferences %}{% set allConfs = (allConfs.push(c), allConfs) %}{% endfor %}{% endfor %}
+{% macro confCard(c, past) %}<div class="link-card conf-card{% if past %} done{% endif %}">
+<p class="post-tag">{{ c.start | longDate | replace(", " + (c.start | truncate(4, true, "")), "") }} to {{ c.end | longDate }}</p>
 <h3>{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3>
 <p class="opp-meta"><span>{{ c.fullName }}</span><span>{{ c.city }}{% if c.venue %}, {{ c.venue }}{% endif %}</span></p>
 {% if c.extra %}<p>{{ c.extra }}</p>{% endif %}
-<p class="conf-meetup"><strong>WICIP meetup:</strong> {% if c.meetup.date %}{{ c.meetup.date | longDate }}{% if c.meetup.time %}, {{ c.meetup.time }} local time{% endif %}{% if c.meetup.place %}, {{ c.meetup.place }}{% endif %}{% else %}time and place to be announced{% endif %}{% if c.chat %} · <a href="{{ c.chat }}">Conference chat</a>{% endif %}</p>
+{% if past %}{% if c.meetup.date %}<p class="conf-meetup"><strong>WICIP meetup:</strong> {{ c.meetup.date | longDate }}{% if c.meetup.place %}, {{ c.meetup.place }}{% endif %}</p>{% endif %}
+{% else %}<p class="conf-meetup"><strong>WICIP meetup:</strong> {% if c.meetup.date %}{{ c.meetup.date | longDate }}{% if c.meetup.time %}, {{ c.meetup.time }} local time{% endif %}{% if c.meetup.place %}, {{ c.meetup.place }}{% endif %}{% else %}time and place to be announced{% endif %}{% if c.chat %} · <a href="{{ c.chat }}">Conference chat</a>{% endif %}</p>{% endif %}
 </div>
-{% endfor %}</div>
-{% endfor %}
+{% endmacro %}
+<h2>Upcoming</h2>
+<div class="conf-list">
+{% for c in allConfs | sort(false, false, "start") %}{% if c.end >= today %}{{ confCard(c, false) }}{% endif %}{% endfor %}</div>
+
+<h2>Past</h2>
+<div class="conf-list">
+{% for c in allConfs | sort(true, false, "start") %}{% if c.end < today %}{{ confCard(c, true) }}{% endif %}{% endfor %}</div>
 </div></div>
