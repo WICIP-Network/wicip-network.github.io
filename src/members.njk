@@ -14,7 +14,7 @@ ogImage: /assets/img/og/wicip-members.jpg
 <div class="section"><div class="container">
 <div class="prose" style="margin-bottom:1.5rem">
 <p class="lede">Find collaborators across the network. Members range from PhD students to faculty and policy researchers, at {{ members.members | uniqueValues("institution") | length }} institutions and organizations.</p>
-<p>Filter by research area or career stage, or show only members who are open to collaboration, then get in touch on the mailing list or at the next meeting. You can add, update, or remove your own listing at any time.</p>
+<p>Filter by research area or career stage, or show only members who are open to collaboration, then get in touch on the mailing list, at the next virtual session, or at a conference meetup. You can add, update, or remove your own listing at any time.</p>
 <p><a class="btn member-update-all" href="{{ site.memberForm or ('mailto:' + site.email + '?subject=' + ('WICIP members page: add or update me' | urlencode) + '&body=' + (newBody | urlencode)) }}">Add or update yourself</a><a class="member-remove" href="mailto:{{ site.email }}?subject={{ 'WICIP members page: remove me' | urlencode }}&body={{ 'Please remove my listing from the WICIP members page. I will stay on the mailing list.\n\nName:\n' | urlencode }}">Remove yourself</a></p>
 </div>
 <div class="lib-tools">
