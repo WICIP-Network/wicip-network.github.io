@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", function () {
     cards.hidden = view !== "cards";
     wrap.hidden = view !== "table";
     toggles.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"); });
-    try { localStorage.setItem("wicip-opp-view", view); } catch (e) {}
+    try { localStorage.setItem("wicip-opp-view2", view); } catch (e) {}
   }
   toggles.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view); }); });
-  if (location.hash === "#table") show("table");
-  else try { if (localStorage.getItem("wicip-opp-view") === "table") show("table"); } catch (e) {}
+  if (location.hash === "#cards") show("cards");
+  else if (location.hash !== "#table") try { if (localStorage.getItem("wicip-opp-view2") === "cards") show("cards"); } catch (e) {}
 
   // Click a column heading to sort; click again to reverse.
   var heads = wrap.querySelectorAll("th button");
