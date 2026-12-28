@@ -37,6 +37,22 @@
           "chat": ""
         },
         {
+          "name": "EPG 2027",
+          "fullName": "Environmental Politics and Governance Conference",
+          "start": "2027-06-15",
+          "end": "2027-06-18",
+          "city": "London, UK",
+          "venue": "London School of Economics",
+          "extra": "No registration fee.",
+          "url": "https://www.lse.ac.uk/social-policy/research/research-clusters/sustainable-social-policy/events/the-13th-environmental-politics-and-governance-conference",
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
+          "chat": ""
+        },
+        {
           "name": "EPSS 2027",
           "fullName": "European Political Science Society Annual Conference",
           "start": "2027-06-24",
@@ -61,22 +77,6 @@
           "venue": "",
           "extra": "",
           "url": "https://apsanet.org/events/",
-          "meetup": {
-            "date": "",
-            "time": "",
-            "place": ""
-          },
-          "chat": ""
-        },
-        {
-          "name": "ECPR 2027",
-          "fullName": "ECPR General Conference",
-          "start": "2027-09-07",
-          "end": "2027-09-10",
-          "city": "Barcelona, Spain",
-          "venue": "Pompeu Fabra University",
-          "extra": "",
-          "url": "https://ecpr.eu/GeneralConference",
           "meetup": {
             "date": "",
             "time": "",
