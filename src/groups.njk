@@ -14,12 +14,12 @@ ogImage: /assets/img/og/wicip-groups.jpg
   { name: "Conference meetups", text: "Who is going where, so members can meet up, share rooms, and find each other at APSA, MPSA, ISA, ECPR, EPSA, and other conferences. Members arrange meetups in the Conferences & meetups chat in the WICIP WhatsApp community." }
 ] -%}
 <div class="section"><div class="container prose">
-<p class="lede">Smaller groups inside the network, so members with shared interests can find each other between monthly meetings.</p>
-<p>Topic groups follow the breakout rooms members chose when they joined. Activity groups are new for 2027, and you can sign up for them on the January form. Groups meet in breakout rooms and talk on the mailing list{% if site.whatsapp %} and in the <a href="{{ site.whatsapp }}">WICIP WhatsApp community</a>{% else %}. A WICIP WhatsApp community opens in January{% endif %}.</p>
+<p class="lede">Smaller groups inside the network, so members with shared interests can find each other between meetings.</p>
+<p>Topic groups follow the research areas members chose when they joined. Activity groups are new for 2027, and you can sign up for them on the January form. Groups talk on the mailing list{% if site.whatsapp %} and in the <a href="{{ site.whatsapp }}">WICIP WhatsApp community</a>{% else %}. A WICIP WhatsApp community opens in January{% endif %}.</p>
 {% if site.whatsapp %}<div class="wa-join"><img src="/assets/img/whatsapp-qr.svg" width="132" height="132" alt="QR code for the WICIP WhatsApp community"><div><p><strong>WICIP WhatsApp community</strong><br>Chats for general news, collaboration, grants, the job market, and conferences and meetups. Scan the code with your phone or use the button. Everyone is welcome, so feel free to share the link with colleagues.</p><p><a class="btn" href="{{ site.whatsapp }}">Join on WhatsApp</a></p></div></div>{% endif %}
 
 <h2>Activity Groups</h2>
-<div class="link-cards" style="margin-bottom:2.5rem">
+<div class="link-cards two-up" style="margin-bottom:2.5rem">
 {% for g in activity %}{% set ms = members.members | where("groups", g.name) %}<div class="link-card group-card">
 <h3>{{ g.name }}</h3>
 <p>{{ g.text }}{% if g.name == "Collaboration" %} <a href="{{ site.collabSheet }}">Open the co-authorship sheet</a>.{% endif %}{% if g.name == "Conference meetups" %} <a href="/conferences/">See upcoming meetups</a>.{% endif %}</p>

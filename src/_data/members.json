@@ -2,21 +2,6 @@
   "updated": "2026-12-27",
   "members": [
     {
-      "name": "Jaina M Haran (she/her)",
-      "institution": "Centre for Research in Schemes and Policies",
-      "stage": "",
-      "interests": "",
-      "areas": [
-        "Gender Politics & Human Rights",
-        "Development",
-        "Climate & Migration",
-        "Identity Politics & Social Movements"
-      ],
-      "collab": "",
-      "groups": [],
-      "link": ""
-    },
-    {
       "name": "Omotayo Abe",
       "institution": "",
       "stage": "",
@@ -228,6 +213,22 @@
       "collab": "",
       "groups": [],
       "link": ""
+    },
+    {
+      "name": "Jaina M Haran (she/her)",
+      "institution": "Centre for Research in Schemes and Policies",
+      "stage": "",
+      "interests": "",
+      "areas": [
+        "Gender Politics & Human Rights",
+        "Development",
+        "Climate & Migration",
+        "Identity Politics & Social Movements"
+      ],
+      "collab": "",
+      "groups": [],
+      "link": "",
+      "sortAs": "Haran"
     },
     {
       "name": "Dagmar Heintze",

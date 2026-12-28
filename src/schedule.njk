@@ -2,12 +2,12 @@
 layout: base.njk
 title: Schedule
 heading: Meeting Schedule
-description: Dates and themes of the WICIP Network's monthly online meetings.
+description: Dates and themes of the WICIP Network's online meetings.
 permalink: /schedule/
 ogImage: /assets/img/og/wicip-schedule.jpg
 ---
 <div class="section"><div class="container narrow prose">
-<p class="lede">The network meets on Zoom once a month. Every meeting starts at {{ meetings.timeUTC }} UTC, and each date below also shows the time where you are.</p>
+<p class="lede">The network meets on Zoom several times a year. Every meeting starts at {{ meetings.timeUTC }} UTC, and each date below also shows the time where you are.</p>
 <p>The Zoom link is sent to the mailing list before each meeting. <a href="{{ site.googleGroup }}">Join the Google Group</a> to receive it.</p>
 
 {% for y in meetings.years %}

@@ -653,3 +653,17 @@ a.link-card:hover { border-color: var(--peach); }
 .wa-join p { margin: 0 0 0.6rem; }
 .wa-join p:last-child { margin: 0; }
 @media (max-width: 600px) { .wa-join { flex-direction: column; align-items: flex-start; } .wa-join img { display: none; } }
+
+/* Home page layout */
+a.stat { display: block; color: inherit; text-decoration: none; transition: border-color .15s; }
+a.stat:hover { border-color: var(--accent); text-decoration: none; }
+.hero .stat-row { max-width: 40rem; margin-inline: auto; }
+.home-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 2.5rem; }
+.home-cards .next-meeting { margin: 0; display: flex; flex-direction: column; }
+.home-cards .next-meeting p:last-child { margin-top: auto; }
+.next-conf { border-left-color: var(--plum-bright, #b0566f); }
+.next-meeting .post-tag { margin: 0 0 0.5rem; }
+.link-cards.three-up { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.stat span { display: block; line-height: 1.4; }
+.link-cards.three-up + p { margin-top: 1rem; }
+@media (min-width: 640px) { .link-cards.two-up { grid-template-columns: repeat(2, 1fr); } }

@@ -19,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 WICIP = Path.home() / "Documents/Academic Work/Assistant Professor/Spring 2026/WICIP"
-XLSX = Path(sys.argv[1]) if len(sys.argv) > 1 else WICIP / "WICIP Opportunities and Calls.xlsx"
+XLSX = Path(sys.argv[1]) if len(sys.argv) > 1 else WICIP / "newsletter" / "data" / "WICIP Opportunities and Calls.xlsx"
 OUT = Path(__file__).resolve().parent.parent / "src/_data/opportunities.json"
 TODAY = date.today()
 
