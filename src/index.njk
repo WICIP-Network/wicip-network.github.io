@@ -29,14 +29,14 @@ description: The Women in Comparative & International Politics (WICIP) Network i
 <div class="section"><div class="container narrow prose">
 <div class="home-cards">
 <div class="next-meeting">
-<p class="post-tag">Next meeting</p>
+<p class="post-tag">Next virtual session</p>
 {% if next %}<p><strong>{{ next.theme }}</strong>{% if next.detail %}<br>{{ next.detail }}{% endif %}</p>
 <p>{{ next.date | longDate }}, <time class="localtime" datetime="{{ next.date }}T{{ meetings.timeUTC }}:00Z">{{ meetings.timeUTC }} UTC</time>, on Zoom. The link goes out to the mailing list.</p>
 {% else %}<p>{{ meetings.years[0].note }}</p>{% endif %}
 <p><a href="/schedule/">Full schedule</a></p>
 </div>
 {% if nextConf %}<div class="next-meeting next-conf">
-<p class="post-tag">Next in person</p>
+<p class="post-tag">Next in-person meetup</p>
 <p><strong>{{ nextConf.name }}</strong>, {{ nextConf.city }}<br>{{ nextConf.start | longDate }}</p>
 <p>{% if nextConf.meetup.date %}WICIP meetup on {{ nextConf.meetup.date | longDate }}{% if nextConf.meetup.time %} at {{ nextConf.meetup.time }} local time{% endif %}.{% else %}Meetup details to come.{% endif %}</p>
 <p><a href="/conferences/">WICIP at conferences</a></p>

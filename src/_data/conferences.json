@@ -35,6 +35,54 @@
             "place": ""
           },
           "chat": ""
+        },
+        {
+          "name": "EPSS 2027",
+          "fullName": "European Political Science Society Annual Conference",
+          "start": "2027-06-24",
+          "end": "2027-06-26",
+          "city": "Copenhagen, Denmark",
+          "venue": "",
+          "extra": "Pre-conference workshops on June 23.",
+          "url": "https://epssnet.org/2027-copenhagen/",
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
+          "chat": ""
+        },
+        {
+          "name": "APSA 2027",
+          "fullName": "American Political Science Association Annual Meeting & Exhibition",
+          "start": "2027-09-02",
+          "end": "2027-09-05",
+          "city": "Washington, DC",
+          "venue": "",
+          "extra": "",
+          "url": "https://apsanet.org/events/",
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
+          "chat": ""
+        },
+        {
+          "name": "ECPR 2027",
+          "fullName": "ECPR General Conference",
+          "start": "2027-09-07",
+          "end": "2027-09-10",
+          "city": "Barcelona, Spain",
+          "venue": "Pompeu Fabra University",
+          "extra": "",
+          "url": "https://ecpr.eu/GeneralConference",
+          "meetup": {
+            "date": "",
+            "time": "",
+            "place": ""
+          },
+          "chat": ""
         }
       ]
     },

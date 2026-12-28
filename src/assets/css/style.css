@@ -644,8 +644,9 @@ a.link-card:hover { border-color: var(--peach); }
 .opp-help { border-left: 3px solid var(--amber); background: var(--surface); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; }
 
 .opp-posted { margin: 0.2rem 0 0 !important; font-size: 0.8rem; color: var(--text-muted); }
-.soon-chip { margin-left: 0.4rem; background: var(--amber) !important; color: #0a0a0a !important; border-color: var(--amber) !important; font-weight: 700; }
-.opp-table .soon-chip { margin-left: 0; margin-top: 0.25rem; display: inline-block; font-size: 0.7rem; }
+.soon-chip { margin-left: 0.25rem; padding: 0 !important; border: 0 !important; background: none !important; color: var(--amber) !important; font-size: 0.75rem; letter-spacing: 0.02em; white-space: nowrap; }
+.soon-chip::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.35em; border-radius: 50%; background: var(--amber); vertical-align: 0.12em; }
+.opp-table .soon-chip { margin: 0.15rem 0 0; display: inline-block; font-size: 0.72rem; }
 
 /* WhatsApp join block with QR code */
 .wa-join { display: flex; gap: 1.25rem; align-items: center; margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid #2a2a2a; border-radius: 10px; background: var(--band); }

@@ -16,6 +16,20 @@
    "added": "2026-12-27"
   },
   {
+   "kind": "Non-academic",
+   "type": "Other",
+   "title": "Junior Economist",
+   "org": "STATEC Research",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "deadline": "2026-12-31",
+   "deadlineText": "December 31, 2026",
+   "posted": "2026-10-14",
+   "link": "https://www.jobs.ac.uk/job/DTG410/junior-economist",
+   "added": "2026-12-28"
+  },
+  {
    "kind": "Grant",
    "type": "",
    "title": "POSCO Visiting Fellowship Program",
@@ -88,7 +102,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Postdoc",
    "title": "Head of Country Programmes and Senior Policy Fellow",
    "org": "London School of Economics and Political Science",
@@ -200,7 +214,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Postdoc",
    "title": "Research Fellow in International Law and Sanctions",
    "org": "British Institute of International and Comparative Law",
@@ -242,7 +256,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Postdoc",
    "title": "Policy Fellow (Private Capital Mobilisation)",
    "org": "London School of Economics and Political Science",
@@ -254,6 +268,20 @@
    "posted": "2026-12-21",
    "link": "https://www.jobs.ac.uk/job/DUA688/policy-fellow-private-capital-mobilisation",
    "added": "2026-12-27"
+  },
+  {
+   "kind": "Non-academic",
+   "type": "Other",
+   "title": "Programme Manager- Economic Analysis for Green and Resilient Transitions Initiative",
+   "org": "London School of Economics and Political Science",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "deadline": "2027-01-06",
+   "deadlineText": "January 6, 2027",
+   "posted": "2026-11-11",
+   "link": "https://www.jobs.ac.uk/job/DTP598/programme-manager-economic-analysis-for-green-and-resilient-transitions-initiative",
+   "added": "2026-12-28"
   },
   {
    "kind": "Job",
@@ -282,6 +310,34 @@
    "posted": "2026-11-17",
    "link": "https://www.jobs.ac.uk/job/DTR362/phd-dphil-scholarship-in-global-governance-and-human-security-in-the-1990s",
    "added": "2026-12-27"
+  },
+  {
+   "kind": "Job",
+   "type": "Postdoc",
+   "title": "Postdoctoral Researcher - Oxford Digital Public Infrastructure Research Lab",
+   "org": "University of Oxford",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "deadline": "2027-01-07",
+   "deadlineText": "January 7, 2027",
+   "posted": "2026-12-17",
+   "link": "https://www.jobs.ac.uk/job/DTZ855/postdoctoral-researcher-oxford-digital-public-infrastructure-research-lab",
+   "added": "2026-12-28"
+  },
+  {
+   "kind": "Non-academic",
+   "type": "Other",
+   "title": "Programme Manager - Oxford Digital Public Infrastructure Research Lab",
+   "org": "University of Oxford",
+   "unit": "",
+   "region": "",
+   "field": "",
+   "deadline": "2027-01-07",
+   "deadlineText": "January 7, 2027",
+   "posted": "2026-12-17",
+   "link": "https://www.jobs.ac.uk/job/DTZ842/programme-manager-oxford-digital-public-infrastructure-research-lab",
+   "added": "2026-12-28"
   },
   {
    "kind": "Job",
@@ -588,7 +644,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Other",
    "title": "Research & Policy Associate",
    "org": "The George Institute for Global Health",
@@ -916,7 +972,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Postdoc",
    "title": "Policy Fellow and Researcher",
    "org": "University of Oxford",
@@ -2866,7 +2922,7 @@
    "added": "2026-12-27"
   },
   {
-   "kind": "Job",
+   "kind": "Non-academic",
    "type": "Postdoc",
    "title": "Raymond Frankel Nuclear Security Policy Fellow",
    "org": "The American Academy of Arts and Sciences",

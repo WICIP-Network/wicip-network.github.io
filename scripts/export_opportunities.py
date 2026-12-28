@@ -36,7 +36,7 @@ RELEVANT = re.compile(
     r"politic|international|government|governance|policy|public affairs|social science|sociolog|"
     r"conflict|peace|security|migration|refugee|development studies|democra|human rights|"
     r"area studies|global|european|africa|asia|latin america|middle east|comparative|"
-    r"economics|political economy|law and|methods|computational social|data science|climate",
+    r"economics|economist|economic analysis|digital public|political economy|law and|methods|computational social|data science|climate",
     re.I,
 )
 # Natural-science and engineering titles that slip through on "climate" or
@@ -69,6 +69,16 @@ OFFTOPIC_JOBS = re.compile(
     r"climate (change )?and health|heritage climate|food studies|social care|wind and flood|"
     r"museum|objects, journeys|spatial data science|urban data science|offshore energy law|"
     r"farm transformation|educational research", re.I)
+# Non-academic roles: policy, programme and analyst posts, and research posts
+# at employers that are not universities (think tanks, academies, councils,
+# NGOs). University admin and IT posts are still dropped by STAFF above.
+NONACAD_TITLE = re.compile(
+    r"policy (fellow|associate|analyst|officer|advis[eo]r|researcher)|programme? (manager|associate|assistant|officer|director)|"
+    r"\banalyst\b|economist|research (&|and) policy|practitioner|head of country|country programmes", re.I)
+NONACAD_OK = re.compile(r"programme? (manager|associate|assistant|officer|director)|analyst|economist|head of country", re.I)
+ACAD_ORG = re.compile(r"universit|college|school|polytechn|naval academy|military academy|doctoral training|graduate center|"
+                      r"\bLSE\b|\bUCL\b|\bKCL\b|\bIAST\b|\bITAM\b|instituto tecnol|fundação getulio|scuola", re.I)
+ACAD_TITLE = re.compile(r"professor|lecturer|postdoc|post-doc|post doctoral|postdoctoral|phd|studentship|doctoral|faculty|tenure|\bdean\b", re.I)
 REQ_CODE = re.compile(r"^(REQ_?\d+|R\d{5,}|JR\d+)\s*[-:]?\s*", re.I)
 
 # ---- Cleaning for the Grants and Calls sheets -------------------------------
@@ -160,12 +170,15 @@ for _, r in sheets["Job Postings"].iterrows():
     blob = " ".join(clean(r.get(k)) for k in ("Job Title", "Department/School", "Category"))
     if OFFTOPIC.search(blob) or (not clean(r.get("Category")) and not RELEVANT.search(blob)):
         dropped["off-topic"] += 1; continue
-    if OFFTOPIC_JOBS.search(title) or (STAFF.search(title) and not ACADEMIC.search(title)):
+    org = clean(r.get("Institution"))
+    nonacad = not ACAD_TITLE.search(title) and (NONACAD_TITLE.search(title) or not ACAD_ORG.search(org))
+    if OFFTOPIC_JOBS.search(title) or (STAFF.search(title) and not ACADEMIC.search(title)
+                                       and not (nonacad and NONACAD_OK.search(title))):
         dropped["off-topic"] += 1; continue
     title = REQ_CODE.sub("", title)
     jt = clean(r.get("Job Type"))
     rows.append({
-        "kind": "PhD funding" if jt.startswith("PhD") else "Job",
+        "kind": "PhD funding" if jt.startswith("PhD") else ("Non-academic" if nonacad else "Job"),
         "type": "Postdoc" if jt in ("Post-Doc", "Postdoc") else jt,
         "title": title,
         "org": clean(r.get("Institution")),
@@ -240,5 +253,5 @@ SEEN.write_text(json.dumps(dict(sorted(seen.items())), indent=0) + "\n")
 # Dated deadlines first, soonest at the top; rolling and undated calls after.
 rows.sort(key=lambda x: (x["deadline"] == "", x["deadline"], x["title"].lower()))
 OUT.write_text(json.dumps({"updated": TODAY.isoformat(), "items": rows}, ensure_ascii=False, indent=1) + "\n")
-counts = {k: sum(1 for x in rows if x["kind"] == k) for k in ("Job", "PhD funding", "Grant", "Call for papers")}
+counts = {k: sum(1 for x in rows if x["kind"] == k) for k in ("Job", "Non-academic", "PhD funding", "Grant", "Call for papers")}
 print(f"Wrote {len(rows)} opportunities to {OUT.relative_to(OUT.parents[2])}: {counts}. Left out: {dropped}.")
