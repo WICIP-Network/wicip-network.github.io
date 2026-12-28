@@ -668,3 +668,5 @@ a.stat:hover { border-color: var(--accent); text-decoration: none; }
 .stat span { display: block; line-height: 1.4; }
 .link-cards.three-up + p { margin-top: 1rem; }
 @media (min-width: 640px) { .link-cards.two-up { grid-template-columns: repeat(2, 1fr); } }
+
+.advice-note { font-size: 0.9rem; color: var(--text-muted); border-left: 2px solid var(--rule); padding-left: 0.85rem; margin: 0 0 1.5rem; }

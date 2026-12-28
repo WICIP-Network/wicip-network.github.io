@@ -9,6 +9,7 @@ ogImage: /assets/img/og/wicip-advice.jpg
 {% set allTags = [] %}{% for s in wicipSessions %}{% for t in s.tags %}{% if t not in allTags %}{% set allTags = (allTags.push(t), allTags) %}{% endif %}{% endfor %}{% endfor %}
 <div class="section"><div class="container narrow prose">
 <p class="lede">Every takeaway from the <a href="/sessions/">WICIP Session Library</a>, sorted by topic. Each point links back to the session it came from.</p>
+<p class="advice-note">This is advice from speakers and members, based on their own experience, and it is one view among many. Norms vary by field, country, and institution, so it is always worth asking several people, especially mentors and colleagues who know your context.</p>
 <div class="lib-tools">
 <input class="lib-search" type="search" placeholder="Search the advice" aria-label="Search the advice">
 </div>
